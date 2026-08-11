@@ -42,6 +42,8 @@ Treat the priorities below as defaults to be adjusted for the app's threat model
 
 ## Checklist Template
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 ### MASVS-STORAGE: Data Storage
 
 | # | Control | Priority | Status | MASTG Tests | Notes |

@@ -1,6 +1,7 @@
 ---
 name: auth-assessment
 description: Assess mobile app authentication and authorization mechanisms against MASVS-AUTH controls and MASTG tests. Use when reviewing login flows, biometric auth, session management, MFA implementation, or access control in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -20,6 +21,14 @@ controls and MASTG tests.
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -94,6 +103,8 @@ Search for patterns indicating re-authentication requirements before these opera
 
 ### Step 5: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0017 | Testing Biometric Authentication (Android) |
@@ -112,4 +123,4 @@ Produce a structured report with:
 3. **Session Management Assessment** — Token lifecycle, storage, and invalidation
 4. **Local Auth Assessment** — Biometric implementation quality and bypass resistance
 5. **Step-Up Auth Coverage** — Which sensitive operations are/aren't protected
-6. **Compliance Summary** — Pass/Fail for MASVS-AUTH-1, AUTH-2, AUTH-3
+6. **Coverage Summary** — Indicators found / not found per MASVS-AUTH-1, AUTH-2, AUTH-3 (static analysis only)

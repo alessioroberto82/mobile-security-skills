@@ -1,6 +1,7 @@
 ---
 name: resilience-assessment
 description: Assess mobile app resilience against reverse engineering and tampering per MASVS-RESILIENCE controls and MASTG tests. Use when evaluating anti-tampering, root/jailbreak detection, obfuscation, anti-debugging, or integrity verification in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -20,6 +21,14 @@ MASVS-RESILIENCE controls and MASTG tests.
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -116,6 +125,8 @@ Search for jailbreak detection:
 
 ### Step 5: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0038 | Testing Root Detection (Android) |
@@ -139,4 +150,4 @@ Produce a structured report with:
 5. **Anti-Debug/Instrumentation** — Dynamic analysis protections found
 6. **Findings** — Severity, MASVS control, MASTG test ID, file:line, remediation
 7. **Hardening Recommendations** — Prioritized list of improvements
-8. **Compliance Summary** — Pass/Fail for MASVS-RESILIENCE-1 through RESILIENCE-4
+8. **Coverage Summary** — Indicators found / not found per MASVS-RESILIENCE-1 through RESILIENCE-4 (static analysis only)

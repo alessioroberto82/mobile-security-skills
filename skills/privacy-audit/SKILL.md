@@ -1,6 +1,7 @@
 ---
 name: privacy-audit
 description: Audit mobile app privacy practices against MASVS-PRIVACY controls and MASTG tests. Use when reviewing data minimization, user tracking, consent mechanisms, data collection transparency, or user data control in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -20,6 +21,14 @@ with attention to GDPR, CCPA, and platform privacy requirements.
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -108,6 +117,8 @@ Verify:
 
 ### Step 6: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0206 | PII in Network Traffic |
@@ -129,4 +140,4 @@ Produce a structured report with:
 6. **User Control Assessment** — Data access, deletion, and preference mechanisms
 7. **Findings** — Severity, MASVS control, MASTG test ID, file:line, remediation
 8. **Regulatory Considerations** — GDPR, CCPA, COPPA implications identified
-9. **Compliance Summary** — Pass/Fail for MASVS-PRIVACY-1 through PRIVACY-4
+9. **Coverage Summary** — Indicators found / not found per MASVS-PRIVACY-1 through PRIVACY-4 (static analysis only)

@@ -1,6 +1,7 @@
 ---
 name: network-security-check
 description: Check mobile app network communication security against MASVS-NETWORK controls and MASTG tests. Use when reviewing TLS configuration, certificate pinning, cleartext traffic, or API communication security in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -19,6 +20,14 @@ Audit the target mobile app against OWASP MASVS-NETWORK controls and MASTG tests
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -96,6 +105,8 @@ or certificate validation can be bypassed in production builds.
 
 ### Step 5: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0019 | Testing Data Encryption on the Network (Android) |
@@ -117,4 +128,4 @@ Produce a structured report with:
 3. **Findings** — Severity, MASVS control, MASTG test ID, file:line, code snippet, remediation
 4. **Certificate Pinning Status** — Per-domain pinning coverage
 5. **Cleartext Traffic Inventory** — All non-TLS communication paths found
-6. **Compliance Summary** — Pass/Fail for MASVS-NETWORK-1, NETWORK-2
+6. **Coverage Summary** — Indicators found / not found per MASVS-NETWORK-1, NETWORK-2 (static analysis only)

@@ -32,19 +32,7 @@ A shareable collection of [Claude Code Agent Skills](https://code.claude.com/doc
 
 ## Installation
 
-### Option 1: As a project plugin
-
-Add to your project's `.claude/settings.json`:
-
-```json
-{
-  "plugins": [
-    "/path/to/mastg-skills"
-  ]
-}
-```
-
-### Option 2: Copy into your project
+### Option 1: Copy into your project
 
 Copy the `skills/` directory into your project's `.claude/skills/` directory:
 
@@ -52,7 +40,7 @@ Copy the `skills/` directory into your project's `.claude/skills/` directory:
 cp -r skills/* /path/to/your-project/.claude/skills/
 ```
 
-### Option 3: Personal skills
+### Option 2: Personal skills
 
 Copy into your personal Claude Code skills directory:
 
@@ -102,6 +90,10 @@ Skills apply NowSecure's tiered security policy model:
 - **Tier 1** — No Sensitive Data: Basic network and code quality controls
 - **Tier 2** — Handles PII: Full storage, crypto, auth, platform, and privacy controls
 - **Tier 3** — Flagship / High-Value: All controls including resilience, pinning, and advanced privacy
+
+## Contributing
+
+This project is a fork of [dweinstein/mobile-security-skills](https://github.com/dweinstein/mobile-security-skills). Changes should ideally be contributed upstream via pull request.
 
 ## References
 

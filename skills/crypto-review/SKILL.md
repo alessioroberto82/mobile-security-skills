@@ -1,6 +1,7 @@
 ---
 name: crypto-review
 description: Review mobile app cryptographic implementations against MASVS-CRYPTO controls and MASTG tests. Use when auditing encryption, key management, hashing, random number generation, or cryptographic protocol usage in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -19,6 +20,14 @@ Audit the target mobile app against OWASP MASVS-CRYPTO controls and MASTG tests.
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -89,6 +98,8 @@ Search aggressively for:
 
 ### Step 5: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0013 | Testing Symmetric Cryptography (Android) |
@@ -109,4 +120,4 @@ Produce a structured report with:
 2. **Cryptographic Inventory** — Table of all crypto operations found (algorithm, mode, key size, location)
 3. **Findings** — Each finding with severity, MASVS control, MASTG test ID, file:line, code snippet, and remediation
 4. **Key Management Assessment** — How keys are generated, stored, rotated, and destroyed
-5. **Compliance Summary** — Pass/Fail for MASVS-CRYPTO-1 and MASVS-CRYPTO-2
+5. **Coverage Summary** — Indicators found / not found per MASVS-CRYPTO-1, CRYPTO-2 (static analysis only)

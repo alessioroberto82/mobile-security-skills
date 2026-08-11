@@ -1,6 +1,7 @@
 ---
 name: platform-interaction-review
 description: Review mobile app platform interaction security against MASVS-PLATFORM controls and MASTG tests. Use when auditing IPC mechanisms, WebViews, deep links, URL schemes, permissions, content providers, or UI security in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -19,6 +20,14 @@ Audit the target mobile app against OWASP MASVS-PLATFORM controls and MASTG test
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -102,6 +111,8 @@ recording, shoulder surfing, or overlay attacks.
 
 ### Step 5: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0007 | Testing Deep Links (Android) |
@@ -124,4 +135,4 @@ Produce a structured report with:
 3. **Deep Link Analysis** — All registered schemes/links and their handlers
 4. **UI Security Assessment** — Screenshot, overlay, and data exposure protections
 5. **Findings** — Severity, MASVS control, MASTG test ID, file:line, code snippet, remediation
-6. **Compliance Summary** — Pass/Fail for MASVS-PLATFORM-1, PLATFORM-2, PLATFORM-3
+6. **Coverage Summary** — Indicators found / not found per MASVS-PLATFORM-1, PLATFORM-2, PLATFORM-3 (static analysis only)

@@ -1,6 +1,7 @@
 ---
 name: code-quality-scan
 description: Scan mobile app code quality and security against MASVS-CODE controls and MASTG tests. Use when checking for vulnerable dependencies, input validation issues, injection flaws, outdated platform requirements, or third-party library risks in Android or iOS apps.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
@@ -19,6 +20,14 @@ Audit the target mobile app against OWASP MASVS-CODE controls and MASTG tests.
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -103,6 +112,8 @@ Search for injection vulnerability patterns:
 
 ### Step 5: MASTG Test Mapping
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0025 | Testing for Injection Flaws (Android) |
@@ -122,4 +133,4 @@ Produce a structured report with:
 3. **Dependency Inventory** — All third-party dependencies with version, maintenance signal, and known CVEs where verified
 4. **Input Validation Findings** — Each injection vector with severity, MASTG test, file:line, remediation
 5. **Findings Summary** — Consolidated findings table
-6. **Compliance Summary** — Pass/Fail for MASVS-CODE-1 through CODE-4
+6. **Coverage Summary** — Indicators found / not found per MASVS-CODE-1 through CODE-4 (static analysis only)

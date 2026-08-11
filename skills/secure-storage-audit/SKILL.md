@@ -1,13 +1,13 @@
 ---
 name: secure-storage-audit
 description: Audit mobile app source code for insecure data storage vulnerabilities per MASVS-STORAGE controls and MASTG tests. Use when reviewing how an app stores sensitive data locally, checks for data leakage, or assesses data-at-rest protection on Android or iOS.
+user-invocable: true
 allowed-tools:
   - Read
   - Glob
   - Grep
   - Bash
   - Task
-  - WebFetch
 ---
 
 # Secure Storage Audit (MASVS-STORAGE)
@@ -21,6 +21,14 @@ corresponding MASTG tests, applying NowSecure best practices.
 Audit the codebase at: `$ARGUMENTS`
 
 If no path is provided, audit the current working directory.
+
+## Limitations
+
+This skill performs static source-code analysis using pattern matching and LLM
+reasoning. It cannot guarantee complete coverage, does not perform dynamic or
+runtime testing, and should not be used as a compliance determination. Findings
+require verification. For complete MASVS coverage, complement with dynamic
+testing per MASTG methodology.
 
 ## MASVS Controls to Verify
 
@@ -83,6 +91,8 @@ Search the codebase for patterns indicating sensitive data handling:
 
 Map findings to specific MASTG tests:
 
+*Test IDs verified against MASTG v2.0 (August 2026)*
+
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0001 | Testing Local Storage for Sensitive Data (Android) |
@@ -109,4 +119,4 @@ Produce a structured report with:
    - Code snippet showing the issue
    - Remediation guidance with code example
 3. **NowSecure Recommendations** — Applicable best practices from the NowSecure Secure Mobile Development Guide
-4. **Compliance Summary** — Pass/Fail status for each MASVS-STORAGE control
+4. **Coverage Summary** — Indicators found / not found per MASVS-STORAGE-1, STORAGE-2 (static analysis only)
