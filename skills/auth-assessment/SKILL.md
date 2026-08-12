@@ -114,6 +114,21 @@ Search for patterns indicating re-authentication requirements before these opera
 | MASTG-TEST-0327 | Biometric Key Not Invalidated on Enrollment |
 | MASTG-TEST-0266 | Local Auth with Biometry Without Keychain |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0018 | Lack of Authentication or Authorization on App Components |
+| MASWE-0019 | Lack of Auto-fill Support for Credential Providers |
+| MASWE-0020 | Local Authentication Can Be Bypassed |
+| MASWE-0021 | Fallback to Non-biometric Credentials Allowed for Sensitive Transactions |
+| MASWE-0022 | Crypto Keys Not Invalidated on New Biometric Enrollment |
+| MASWE-0023 | Step-Up Authentication Not Implemented for Sensitive Actions |
+| MASWE-0024 | Sensitive Data Accessible After Session Termination |
+| MASWE-0025 | Lack of Non-Repudiation for Critical Actions |
+
 ## Output Format
 
 Produce a structured report with:

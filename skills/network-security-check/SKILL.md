@@ -119,6 +119,16 @@ or certificate validation can be bypassed in production builds.
 | MASTG-TEST-0217 | Cleartext Traffic (Android) |
 | MASTG-TEST-0233 | Disabled TLS Certificate Validation |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0026 | Network Traffic Not Encrypted |
+| MASWE-0027 | Insecure Certificate Validation |
+| MASWE-0028 | Insecure Identity Pinning |
+
 ## Output Format
 
 Produce a structured report with:

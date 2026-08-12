@@ -105,6 +105,19 @@ Map findings to specific MASTG tests:
 | MASTG-TEST-0201 | Sensitive Data in Logs |
 | MASTG-TEST-0202 | Sensitive Data in Backups |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0001 | Sensitive Data Stored Unencrypted in Private Storage |
+| MASWE-0002 | Sensitive Data Stored Unencrypted Outside of Private Storage |
+| MASWE-0003 | Cryptographic Keys Stored Outside of Platform Keystore |
+| MASWE-0004 | Sensitive Data Hardcoded in the App Package |
+| MASWE-0005 | Insertion of Sensitive Data into Logs |
+| MASWE-0006 | Sensitive Data Not Excluded From Backup |
+
 ## Output Format
 
 Produce a structured report with:

@@ -126,6 +126,25 @@ recording, shoulder surfing, or overlay attacks.
 | MASTG-TEST-0250 | Exported Content Provider (Android) |
 | MASTG-TEST-0251 | Exported Broadcast Receiver (Android) |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0029 | Insecure Deep Links |
+| MASWE-0030 | Improper Use of the Clipboard |
+| MASWE-0031 | Allowing Untrusted App Extensions |
+| MASWE-0032 | Insecure Intents |
+| MASWE-0033 | Sensitive Native Functionality Exposed in WebViews |
+| MASWE-0034 | WebViews Allow Access to Local Resources with Untrusted Content |
+| MASWE-0035 | WebViews Loading Untrusted Content |
+| MASWE-0036 | Unnecessary Exposure of Sensitive Data via the User Interface |
+| MASWE-0037 | Unnecessary Exposure of Sensitive Data via Notifications |
+| MASWE-0038 | Insufficient Protection of Sensitive Data from Screenshots or Screen Recordings |
+| MASWE-0039 | App Vulnerable to Overlay Attacks |
+| MASWE-0040 | Sensitive Data Leaked via Accessibility Services |
+
 ## Output Format
 
 Produce a structured report with:

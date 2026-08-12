@@ -124,6 +124,23 @@ Search for injection vulnerability patterns:
 | MASTG-TEST-0272 | Minimum SDK Version Check |
 | MASTG-TEST-0274 | Forced App Update Mechanism |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0041 | Running on a Recent Platform Version Not Ensured |
+| MASWE-0042 | Latest Platform Version Not Targeted |
+| MASWE-0043 | Enforced Updating Not Implemented |
+| MASWE-0044 | Dependencies with Known Vulnerabilities |
+| MASWE-0045 | Compiler-Provided Security Features Not Used |
+| MASWE-0046 | Use of Deprecated APIs or Functionality |
+| MASWE-0047 | Using Non-Standard APIs for Security-Critical Functionality |
+| MASWE-0048 | Malicious Code Included in the App |
+| MASWE-0049 | Unsafe Dynamic Code Loading |
+| MASWE-0050 | Unsafe Handling of Untrusted Data |
+
 ## Output Format
 
 Produce a structured report with:

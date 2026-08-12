@@ -128,6 +128,26 @@ Verify:
 | MASTG-TEST-0318 | Tracking Transparency Compliance |
 | MASTG-TEST-0319 | User Data Deletion Capability |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0066 | Inadequate Permission Management |
+| MASWE-0067 | Lack of Anonymization or Pseudonymisation Measures |
+| MASWE-0068 | Incorrect Use of Identifiers for User Tracking |
+| MASWE-0069 | Usage of Non-Privacy-Preserving Functionality |
+| MASWE-0070 | Inadequate Awareness for Privacy Relevant Actions |
+| MASWE-0071 | Inadequate Defaults for Privacy Relevant Actions |
+| MASWE-0072 | Inadequate Privacy Policy |
+| MASWE-0073 | Inadequate Data Collection Declarations |
+| MASWE-0074 | Inadequate Tracking Domains Declarations |
+| MASWE-0075 | Non-Reproducible Builds |
+| MASWE-0076 | Lack of Proper Data Management Controls |
+| MASWE-0077 | Inadequate Data Visibility Controls |
+| MASWE-0078 | Inadequate or Ambiguous User Consent Mechanisms |
+
 ## Output Format
 
 Produce a structured report with:

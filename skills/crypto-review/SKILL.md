@@ -112,6 +112,24 @@ Search aggressively for:
 | MASTG-TEST-0212 | Use of Hardcoded Cryptographic Keys in Code |
 | MASTG-TEST-0221 | Insecure Random API Usage |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0007 | Improper Encryption |
+| MASWE-0008 | Improper Hashing |
+| MASWE-0009 | Improper Use of Message Authentication Code (MAC) |
+| MASWE-0010 | Improper Generation of Cryptographic Signatures |
+| MASWE-0011 | Improper Verification of Cryptographic Signature |
+| MASWE-0012 | Improper Random Number Generation |
+| MASWE-0013 | Improper Cryptographic Key Generation |
+| MASWE-0014 | Improper Cryptographic Key Derivation |
+| MASWE-0015 | Cryptographic Key Rotation Not Implemented |
+| MASWE-0016 | Cryptographic Key Access Not Restricted |
+| MASWE-0017 | Device Secure Lock Not Enforced |
+
 ## Output Format
 
 Produce a structured report with:

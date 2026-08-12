@@ -139,6 +139,28 @@ Search for jailbreak detection:
 | MASTG-TEST-0247 | Code Obfuscation Assessment |
 | MASTG-TEST-0263 | Debugger Detection |
 
+### MASWE Weakness Coverage
+
+*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+
+| Weakness ID | Description |
+|-------------|-------------|
+| MASWE-0051 | Root/Jailbreak Detection Not Implemented |
+| MASWE-0052 | App Virtualization Environment Detection Not Implemented |
+| MASWE-0053 | Emulated or Virtual Device Detection Not Implemented |
+| MASWE-0054 | Device Attestation Not Implemented |
+| MASWE-0055 | Malware Detection Not Implemented |
+| MASWE-0056 | App Attestation Not Implemented |
+| MASWE-0057 | App Resources Integrity Not Verified |
+| MASWE-0058 | Runtime Code Integrity Not Verified |
+| MASWE-0059 | Code Obfuscation Not Implemented |
+| MASWE-0060 | Resource Obfuscation Not Implemented |
+| MASWE-0061 | Debug Artifacts Not Removed |
+| MASWE-0062 | No Application-Level Payload Encryption |
+| MASWE-0063 | Debug Mechanisms Not Disabled |
+| MASWE-0064 | Debugger Detection Not Implemented |
+| MASWE-0065 | Dynamic Analysis Tools Detection Not Implemented |
+
 ## Output Format
 
 Produce a structured report with:
