@@ -1,0 +1,62 @@
+rules:
+  - id: kotlin-hardcoded-secrets
+    patterns:
+      - pattern-either:
+        - pattern: |
+            val $VAR = "...secret..."
+        - pattern: |
+            const val $VAR = "...key..."
+    message: >
+      ❌ MASVS-STORAGE-1: Hardcoded secrets detected in source code.
+
+      Risk: Secrets in source code are exposed in version control, 
+      APK extraction, and reverse engineering.
+
+      Fix: Use environment variables, build config, or secure configuration 
+      server. Never hardcode in source.
+
+      MASTG Reference: MASTG-TEST-0001
+
+    languages: [kotlin, java]
+    severity: CRITICAL
+
+  - id: kotlin-shared-preferences-sensitive
+    patterns:
+      - pattern: |
+          $CTX.getSharedPreferences(...)
+      - metavariable-pattern:
+          metavariable: $CTX
+          patterns:
+            - pattern: context
+    message: >
+      ⚠️ MASVS-STORAGE-1: Verify SharedPreferences is not used for sensitive data.
+
+      Risk: SharedPreferences stores data in plaintext XML files.
+
+      Fix: Use EncryptedSharedPreferences (androidx.security.crypto) 
+      for sensitive data.
+
+      MASTG Reference: MASTG-TEST-0001
+
+    languages: [kotlin, java]
+    severity: WARNING
+
+  - id: kotlin-logging-sensitive
+    patterns:
+      - pattern-either:
+        - pattern: Log.d($TAG, $MSG)
+        - pattern: Log.e($TAG, $MSG)
+        - pattern: System.out.println($MSG)
+    message: >
+      ⚠️ MASVS-STORAGE-2: Verify logs do not contain sensitive data.
+
+      Risk: App logs may be captured in crash reports or debugging output.
+
+      Fix: Remove logs containing passwords, tokens, or PII. Use 
+      BuildConfig.DEBUG wrapper for development-only logs.
+
+      MASTG Reference: MASTG-TEST-0005
+
+    languages: [kotlin, java]
+    severity: MEDIUM
+

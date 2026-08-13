@@ -1,0 +1,72 @@
+rules:
+  - id: kotlin-cleartext-http
+    patterns:
+      - pattern-either:
+        - pattern: HttpClient(...).get("http://...")
+        - pattern: Retrofit.Builder().baseUrl("http://...")
+        - pattern: OkHttpClient.Builder().build().newCall(Request.Builder().url("http://...")...)
+        - patterns:
+          - pattern: "http://..."
+          - metavariable-comparison:
+              comparison: strings_match
+              metavariable: $URL
+              value: 'http://.*(?<\!localhost)'
+    message: >
+      ❌ MASVS-NETWORK-1: Cleartext HTTP traffic detected.
+
+      Risk: Data transmitted over HTTP can be intercepted and 
+      modified by network attackers (man-in-the-middle).
+
+      Fix: Use HTTPS for all network communication. No exceptions 
+      except localhost during development.
+
+      MASVS Control: MASVS-NETWORK-1
+      MASTG Reference: MASTG-TEST-0101 (Android: Network Communication)
+
+    languages: [kotlin, java]
+    severity: CRITICAL
+
+  - id: kotlin-certificate-pinning-missing
+    patterns:
+      - pattern: OkHttpClient.Builder().build()
+      - metavariable-pattern:
+          metavariable: $CLIENT
+          patterns:
+            - pattern: $X
+            - metavariable-comparison:
+                comparison: strings_match
+                metavariable: $X
+                value: '.*Retrofit.*'
+    message: >
+      ⚠️ MASVS-NETWORK-2: Certificate pinning not configured.
+
+      Risk: Without pinning, compromised CAs can issue fake certificates.
+
+      Note: Pinning is recommended for high-risk first-party endpoints.
+      Use OkHttp CertificatePinner or TrustKit.
+
+      MASTG Reference: MASTG-TEST-0102
+
+    languages: [kotlin, java]
+    severity: MEDIUM
+
+  - id: kotlin-webview-mixed-content
+    patterns:
+      - pattern: webView.getSettings().setMixedContentMode($MODE)
+      - metavariable-pattern:
+          metavariable: $MODE
+          patterns:
+            - pattern-either:
+              - pattern: WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+    message: >
+      ❌ MASVS-NETWORK-1: WebView allows mixed content (cleartext in HTTPS).
+
+      Risk: Mixed content attacks can inject or intercept scripts.
+
+      Fix: Use WebSettings.MIXED_CONTENT_NEVER_ALLOW (default in secure mode).
+
+      MASTG Reference: MASTG-TEST-0105 (WebView Security)
+
+    languages: [kotlin, java]
+    severity: HIGH
+

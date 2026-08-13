@@ -1,0 +1,74 @@
+rules:
+  - id: kotlin-weak-crypto-md5
+    patterns:
+      - pattern-either:
+        - pattern: MessageDigest.getInstance("MD5")
+        - pattern: MessageDigest.getInstance("SHA1")
+        - pattern: MessageDigest.getInstance("SHA-1")
+    message: >
+      ❌ MASVS-CRYPTO-1: Weak cryptographic hash algorithm.
+
+      Risk: MD5 and SHA-1 are cryptographically broken and should 
+      not be used for security purposes.
+
+      Fix: Use SHA-256 or SHA-3 for hashing, or HMAC-SHA256 for 
+      message authentication codes.
+
+      MASTG Reference: MASTG-TEST-0301 (Weak Cryptography)
+
+    languages: [kotlin, java]
+    severity: CRITICAL
+
+  - id: kotlin-des-encryption
+    patterns:
+      - pattern-either:
+        - pattern: Cipher.getInstance("DES")
+        - pattern: Cipher.getInstance("DES/ECB/PKCS5Padding")
+    message: >
+      ❌ MASVS-CRYPTO-1: DES encryption (deprecated).
+
+      Risk: DES has a 56-bit key space and is considered broken.
+
+      Fix: Use AES-256-GCM or AES-256-CBC+HMAC.
+
+      MASTG Reference: MASTG-TEST-0301
+
+    languages: [kotlin, java]
+    severity: CRITICAL
+
+  - id: kotlin-ecb-mode
+    patterns:
+      - pattern: Cipher.getInstance("AES/ECB/...")
+    message: >
+      ❌ MASVS-CRYPTO-1: ECB mode encryption detected.
+
+      Risk: ECB (Electronic Codebook) reveals patterns in plaintext 
+      and is cryptographically broken.
+
+      Fix: Use AES/GCM or AES/CBC with HMAC and random IV.
+
+      MASTG Reference: MASTG-TEST-0301
+
+    languages: [kotlin, java]
+    severity: CRITICAL
+
+  - id: kotlin-weak-rng
+    patterns:
+      - pattern-either:
+        - pattern: Random()
+        - pattern: Math.random()
+        - pattern: java.util.Random()
+    message: >
+      ⚠️ MASVS-CRYPTO-1: Non-cryptographic random number generator.
+
+      Risk: java.util.Random is predictable and unsuitable 
+      for cryptographic purposes.
+
+      Fix: Use SecureRandom for generating cryptographic keys, 
+      tokens, and nonces.
+
+      MASTG Reference: MASTG-TEST-0307 (Random Number Generation)
+
+    languages: [kotlin, java]
+    severity: HIGH
+

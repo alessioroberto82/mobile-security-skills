@@ -1,0 +1,69 @@
+rules:
+  - id: swift-hardcoded-secrets
+    patterns:
+      - pattern-either:
+        - pattern: |
+            let $VAR = "...secret..."
+        - pattern: |
+            let $VAR = "...api_key..."
+    message: >
+      ❌ MASVS-STORAGE-1: Hardcoded secrets in source code.
+
+      Risk: Secrets in source are exposed during reverse engineering 
+      or archive extraction.
+
+      Fix: Use environment variables, Info.plist configuration, 
+      or secure API key retrieval at runtime.
+
+      MASTG Reference: MASTG-TEST-0052 (iOS: Testing Local Storage)
+
+    languages: [swift]
+    severity: CRITICAL
+
+  - id: swift-userdefaults-sensitive
+    patterns:
+      - pattern: UserDefaults.standard.set($VALUE, forKey: $KEY)
+      - metavariable-pattern:
+          metavariable: $VALUE
+          patterns:
+            - pattern-either:
+              - pattern: token
+              - pattern: password
+              - pattern: credential
+    message: >
+      ❌ MASVS-STORAGE-1: Sensitive data in UserDefaults (plaintext).
+
+      Risk: UserDefaults is not encrypted and data is easily accessible.
+
+      Fix: Use Keychain (SecItem APIs) or Secure Enclave for sensitive data.
+
+      MASTG Reference: MASTG-TEST-0052
+
+    languages: [swift]
+    severity: HIGH
+
+  - id: swift-nslog-sensitive
+    patterns:
+      - pattern-either:
+        - pattern: NSLog($MSG)
+        - pattern: print($MSG)
+        - pattern: debugPrint($MSG)
+      - metavariable-pattern:
+          metavariable: $MSG
+          patterns:
+            - pattern-either:
+              - pattern: token
+              - pattern: password
+    message: >
+      ⚠️ MASVS-STORAGE-2: Sensitive data in logs.
+
+      Risk: Logs are captured in system logs and crash reports.
+
+      Fix: Never log sensitive data. Use conditional logging 
+      with #if DEBUG wrapper.
+
+      MASTG Reference: MASTG-TEST-0053
+
+    languages: [swift]
+    severity: MEDIUM
+

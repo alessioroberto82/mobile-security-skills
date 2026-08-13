@@ -1,0 +1,41 @@
+rules:
+  - id: swift-ats-disabled
+    patterns:
+      - pattern: |
+          NSAllowsArbitraryLoads
+      - metavariable-comparison:
+          comparison: strings_match
+          metavariable: $KEY
+          value: 'NSAllowsArbitraryLoads'
+    message: >
+      ❌ MASVS-NETWORK-1: App Transport Security (ATS) disabled.
+
+      Risk: NSAllowsArbitraryLoads = YES allows cleartext HTTP traffic.
+
+      Fix: Remove NSAllowsArbitraryLoads from Info.plist and use 
+      NSExceptionDomains only for specific, justified exemptions.
+
+      MASTG Reference: MASTG-TEST-0201 (iOS: Network Communication)
+
+    languages: [xml]
+    severity: CRITICAL
+
+  - id: swift-cleartext-url
+    patterns:
+      - pattern: URLSession.shared.dataTask(with: URL(string: "http://...")\!)
+      - metavariable-comparison:
+          comparison: strings_match
+          metavariable: $URL
+          value: 'http://.*(?<\!localhost)'
+    message: >
+      ❌ MASVS-NETWORK-1: Cleartext HTTP connection.
+
+      Risk: Unencrypted traffic can be intercepted.
+
+      Fix: Use HTTPS for all connections.
+
+      MASTG Reference: MASTG-TEST-0201
+
+    languages: [swift]
+    severity: CRITICAL
+

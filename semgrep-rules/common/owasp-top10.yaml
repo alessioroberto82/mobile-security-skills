@@ -1,0 +1,43 @@
+rules:
+  - id: hardcoded-secrets-common
+    patterns:
+      - pattern-either:
+        - pattern: |
+            "api_key" = "..."
+        - pattern: |
+            "password" = "..."
+        - pattern: |
+            "secret" = "..."
+        - pattern: |
+            Bearer ...
+    message: >
+      ❌ OWASP A02:2021 — Cryptographic Failures: Hardcoded secrets.
+
+      Risk: Secrets committed to version control are compromised forever.
+
+      Fix: Move to environment variables, secrets manager, or CI/CD secrets.
+
+      MASVS: MASVS-CRYPTO-2, MASVS-STORAGE-1
+
+    languages: [kotlin, java, swift, python, javascript]
+    severity: CRITICAL
+
+  - id: injection-risk-common
+    patterns:
+      - pattern-either:
+        - pattern: "String.format(...)"
+        - pattern: "Runtime.getRuntime().exec(...)"
+        - pattern: "NSString(format: ...)"
+    message: >
+      ⚠️ OWASP A03:2021 — Injection: Potential code/command injection.
+
+      Risk: User input passed to code execution or system commands.
+
+      Fix: Use parameterized queries, avoid string concatenation, 
+      use safer APIs.
+
+      MASVS: MASVS-CODE-1
+
+    languages: [kotlin, java, swift]
+    severity: MEDIUM
+
