@@ -105,19 +105,19 @@ or certificate validation can be bypassed in production builds.
 
 ### Step 5: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0019 | Testing Data Encryption on the Network (Android) |
-| MASTG-TEST-0020 | Testing Custom Certificate Stores and Pinning (Android) |
-| MASTG-TEST-0021 | Testing the TLS Settings (Android) |
-| MASTG-TEST-0022 | Testing Endpoint Identity Verification (Android) |
+| MASTG-TEST-0022 | Testing Custom Certificate Stores and Certificate Pinning (Android) |
+| MASTG-TEST-0020 | Testing the TLS Settings (Android) |
+| MASTG-TEST-0021 | Testing Endpoint Identify Verification (Android) |
 | MASTG-TEST-0065 | Testing Data Encryption on the Network (iOS) |
-| MASTG-TEST-0066 | Testing App Transport Security (iOS) |
-| MASTG-TEST-0068 | Testing Endpoint Identity Verification (iOS) |
-| MASTG-TEST-0217 | Cleartext Traffic (Android) |
-| MASTG-TEST-0233 | Disabled TLS Certificate Validation |
+| MASTG-TEST-0066 | Testing the TLS Settings (iOS) |
+| MASTG-TEST-0067 | Testing Endpoint Identity Verification (iOS) |
+| MASTG-TEST-0235 | Android App Configurations Allowing Cleartext Traffic (Android) |
+| MASTG-TEST-0283 | Incorrect Implementation of Server Hostname Verification (Android) |
 
 ### MASWE Weakness Coverage
 

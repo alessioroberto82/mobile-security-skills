@@ -20,6 +20,15 @@ based on the NowSecure Secure Mobile Development Guide, OWASP MASVS v2, and MAST
 
 The developer is asking about: `$ARGUMENTS`
 
+## Limitations
+
+This skill gives general guidance, not a review of your code. Recommendations are
+drawn from the NowSecure guide, MASVS, and MASTG as of commit 57813a2 (6 Dec 2026) — platform
+APIs, deprecations, and library advice drift, so verify against current Android and
+Apple documentation before adopting. Code examples illustrate the pattern and are not
+production-ready: they omit error handling and have not been compiled or tested.
+Guidance that fits one threat model may be wrong for another.
+
 ## Guidelines Database
 
 When the developer asks about a topic, provide guidance from the relevant categories below.

@@ -117,16 +117,15 @@ Verify:
 
 ### Step 6: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0206 | PII in Network Traffic |
-| MASTG-TEST-0254 | Dangerous Permissions Usage |
-| MASTG-TEST-0255 | Permission Minimization Assessment |
-| MASTG-TEST-0256 | SDK Data Collection Assessment |
-| MASTG-TEST-0318 | Tracking Transparency Compliance |
-| MASTG-TEST-0319 | User Data Deletion Capability |
+| MASTG-TEST-0206 | Undeclared PII in Network Traffic Capture (Android) |
+| MASTG-TEST-0254 | Dangerous App Permissions (Android) |
+| MASTG-TEST-0255 | Permission Requests Not Minimized (Android) |
+| MASTG-TEST-0318 | References to SDK APIs Known to Handle Sensitive User Data (Android) |
+| MASTG-TEST-0281 | Undeclared Known Tracking Domains (iOS) |
 
 ### MASWE Weakness Coverage
 

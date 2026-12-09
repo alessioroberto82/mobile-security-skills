@@ -111,20 +111,20 @@ recording, shoulder surfing, or overlay attacks.
 
 ### Step 5: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0007 | Testing Deep Links (Android) |
-| MASTG-TEST-0008 | Testing URL Schemes (Android) |
-| MASTG-TEST-0028 | Testing WebView Protocol Handlers (Android) |
-| MASTG-TEST-0029 | Testing JavaScript Execution in WebViews (Android) |
-| MASTG-TEST-0030 | Testing WebView Content (Android) |
-| MASTG-TEST-0056 | Testing Universal Links (iOS) |
-| MASTG-TEST-0075 | Testing WebView Protocol Handlers (iOS) |
-| MASTG-TEST-0077 | Testing JavaScript Execution in WebViews (iOS) |
-| MASTG-TEST-0250 | Exported Content Provider (Android) |
-| MASTG-TEST-0251 | Exported Broadcast Receiver (Android) |
+| MASTG-TEST-0028 | Testing Deep Links (Android) |
+| MASTG-TEST-0394 | Missing Input Validation in Custom URL Scheme Handlers (Android) |
+| MASTG-TEST-0032 | Testing WebView Protocol Handlers (Android) |
+| MASTG-TEST-0031 | Testing JavaScript Execution in WebViews (Android) |
+| MASTG-TEST-0252 | References to Local File Access in WebViews (Android) |
+| MASTG-TEST-0070 | Testing Universal Links (iOS) |
+| MASTG-TEST-0077 | Testing WebView Protocol Handlers (iOS) |
+| MASTG-TEST-0076 | Testing iOS WebViews (iOS) |
+| MASTG-TEST-0355 | References to Unauthorized Database Access through Content Providers (Android) |
+| MASTG-TEST-0366 | Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality (Android) |
 
 ### MASWE Weakness Coverage
 

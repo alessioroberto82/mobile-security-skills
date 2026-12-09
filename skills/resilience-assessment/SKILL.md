@@ -125,19 +125,19 @@ Search for jailbreak detection:
 
 ### Step 5: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0038 | Testing Root Detection (Android) |
-| MASTG-TEST-0039 | Testing Anti-Debugging Detection (Android) |
-| MASTG-TEST-0040 | Testing File Integrity Checks (Android) |
-| MASTG-TEST-0041 | Testing Reverse Engineering Tools Detection (Android) |
-| MASTG-TEST-0045 | Testing Obfuscation (Android) |
-| MASTG-TEST-0224 | Runtime Integrity Checks |
-| MASTG-TEST-0225 | Emulator Detection |
-| MASTG-TEST-0247 | Code Obfuscation Assessment |
-| MASTG-TEST-0263 | Debugger Detection |
+| MASTG-TEST-0045 | Testing Root Detection (Android) |
+| MASTG-TEST-0046 | Testing Anti-Debugging Detection (Android) |
+| MASTG-TEST-0047 | Testing File Integrity Checks (Android) |
+| MASTG-TEST-0048 | Testing Reverse Engineering Tools Detection (Android) |
+| MASTG-TEST-0051 | Testing Obfuscation (Android) |
+| MASTG-TEST-0050 | Testing Runtime Integrity Checks (Android) |
+| MASTG-TEST-0049 | Testing Emulator Detection (Android) |
+| MASTG-TEST-0368 | Insufficient Obfuscation of Security-Relevant Java/Kotlin Code (Android) |
+| MASTG-TEST-0352 | References to Debugging Detection APIs (Android) |
 
 ### MASWE Weakness Coverage
 

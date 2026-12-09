@@ -103,16 +103,16 @@ Search for patterns indicating re-authentication requirements before these opera
 
 ### Step 5: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0017 | Testing Biometric Authentication (Android) |
-| MASTG-TEST-0018 | Testing Confirm Credentials (Android) |
-| MASTG-TEST-0064 | Testing Local Authentication (iOS) |
-| MASTG-TEST-0326 | Biometric Authentication Without CryptoObject |
-| MASTG-TEST-0327 | Biometric Key Not Invalidated on Enrollment |
-| MASTG-TEST-0266 | Local Auth with Biometry Without Keychain |
+| MASTG-TEST-0018 | Testing Biometric Authentication (Android) |
+| MASTG-TEST-0017 | Testing Confirm Credentials (Android) |
+| MASTG-TEST-0064 | Testing Biometric Authentication (iOS) |
+| MASTG-TEST-0327 | References to APIs for Event-Bound Biometric Authentication (Android) |
+| MASTG-TEST-0328 | References to APIs Detecting Biometric Enrollment Changes (Android) |
+| MASTG-TEST-0266 | References to APIs for Event-Bound Biometric Authentication (iOS) |
 
 ### MASWE Weakness Coverage
 

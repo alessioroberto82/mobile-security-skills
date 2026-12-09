@@ -112,17 +112,17 @@ Search for injection vulnerability patterns:
 
 ### Step 5: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0025 | Testing for Injection Flaws (Android) |
-| MASTG-TEST-0026 | Testing for URL Loading in WebViews (Android) |
-| MASTG-TEST-0036 | Testing Object Persistence (Android) |
-| MASTG-TEST-0222 | Outdated Third-Party Dependencies |
-| MASTG-TEST-0245 | Input Validation Issues |
-| MASTG-TEST-0272 | Minimum SDK Version Check |
-| MASTG-TEST-0274 | Forced App Update Mechanism |
+| MASTG-TEST-0027 | Testing for URL Loading in WebViews (Android) |
+| MASTG-TEST-0034 | Testing Object Persistence (Android) |
+| MASTG-TEST-0272 | Identify Dependencies with Known Vulnerabilities in the Android Project (Android) |
+| MASTG-TEST-0002 | Testing Local Storage for Input Validation (Android) |
+| MASTG-TEST-0245 | References to Platform Version APIs (Android) |
+| MASTG-TEST-0036 | Testing Enforced Updating (Android) |
 
 ### MASWE Weakness Coverage
 
