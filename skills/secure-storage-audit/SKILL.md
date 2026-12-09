@@ -91,19 +91,19 @@ Search the codebase for patterns indicating sensitive data handling:
 
 Map findings to specific MASTG tests:
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0001 | Testing Local Storage for Sensitive Data (Android) |
-| MASTG-TEST-0052 | Testing Local Storage for Sensitive Data (iOS) |
-| MASTG-TEST-0011 | Testing Backups for Sensitive Data (Android) |
+| MASTG-TEST-0052 | Testing Local Data Storage (iOS) |
+| MASTG-TEST-0009 | Testing Backups for Sensitive Data (Android) |
 | MASTG-TEST-0058 | Testing Backups for Sensitive Data (iOS) |
 | MASTG-TEST-0003 | Testing Logs for Sensitive Data (Android) |
-| MASTG-TEST-0053 | Testing Logs for Sensitive Data (iOS) |
-| MASTG-TEST-0200 | Sensitive Data in Local Storage |
-| MASTG-TEST-0201 | Sensitive Data in Logs |
-| MASTG-TEST-0202 | Sensitive Data in Backups |
+| MASTG-TEST-0053 | Checking Logs for Sensitive Data (iOS) |
+| MASTG-TEST-0200 | Files Written to External Storage (Android) |
+| MASTG-TEST-0296 | Sensitive Data Exposure in Logs (iOS) |
+| MASTG-TEST-0216 | Sensitive Data Not Excluded From Backup (Android) |
 
 ### MASWE Weakness Coverage
 

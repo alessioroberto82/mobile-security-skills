@@ -15,7 +15,7 @@ rules:
       Fix: Use environment variables, build config, or secure configuration 
       server. Never hardcode in source.
 
-      MASTG Reference: MASTG-TEST-0001
+      MASTG Reference: MASTG-TEST-0212 (Use of Hardcoded Cryptographic Keys in Code)
 
     languages: [kotlin, java]
     severity: CRITICAL
@@ -36,7 +36,7 @@ rules:
       Fix: Use EncryptedSharedPreferences (androidx.security.crypto) 
       for sensitive data.
 
-      MASTG Reference: MASTG-TEST-0001
+      MASTG Reference: MASTG-TEST-0001 (Testing Local Storage for Sensitive Data)
 
     languages: [kotlin, java]
     severity: WARNING
@@ -55,7 +55,7 @@ rules:
       Fix: Remove logs containing passwords, tokens, or PII. Use 
       BuildConfig.DEBUG wrapper for development-only logs.
 
-      MASTG Reference: MASTG-TEST-0005
+      MASTG Reference: MASTG-TEST-0003 (Testing Logs for Sensitive Data)
 
     languages: [kotlin, java]
     severity: MEDIUM

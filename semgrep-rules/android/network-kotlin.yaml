@@ -21,7 +21,7 @@ rules:
       except localhost during development.
 
       MASVS Control: MASVS-NETWORK-1
-      MASTG Reference: MASTG-TEST-0101 (Android: Network Communication)
+      MASTG Reference: MASTG-TEST-0233 (Hardcoded HTTP URLs)
 
     languages: [kotlin, java]
     severity: CRITICAL
@@ -45,7 +45,7 @@ rules:
       Note: Pinning is recommended for high-risk first-party endpoints.
       Use OkHttp CertificatePinner or TrustKit.
 
-      MASTG Reference: MASTG-TEST-0102
+      MASTG Reference: MASTG-TEST-0242 (Missing Certificate Pinning in Network Security Configuration)
 
     languages: [kotlin, java]
     severity: MEDIUM
@@ -65,7 +65,6 @@ rules:
 
       Fix: Use WebSettings.MIXED_CONTENT_NEVER_ALLOW (default in secure mode).
 
-      MASTG Reference: MASTG-TEST-0105 (WebView Security)
 
     languages: [kotlin, java]
     severity: HIGH

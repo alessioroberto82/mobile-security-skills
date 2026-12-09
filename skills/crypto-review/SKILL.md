@@ -98,19 +98,19 @@ Search aggressively for:
 
 ### Step 5: MASTG Test Mapping
 
-*Test IDs verified against MASTG v2.0 (August 2026)*
+*Test IDs verified against MASTG main, commit 57813a2 (6 Dec 2026)*
 
 | Test ID | Description |
 |---------|-------------|
 | MASTG-TEST-0013 | Testing Symmetric Cryptography (Android) |
-| MASTG-TEST-0014 | Testing Random Number Generation (Android) |
-| MASTG-TEST-0015 | Testing Key Management (Android) |
-| MASTG-TEST-0061 | Testing Symmetric Cryptography (iOS) |
-| MASTG-TEST-0062 | Testing Random Number Generation (iOS) |
-| MASTG-TEST-0063 | Testing Key Management (iOS) |
-| MASTG-TEST-0208 | Use of Weak Cryptographic Algorithms |
-| MASTG-TEST-0212 | Use of Hardcoded Cryptographic Keys in Code |
-| MASTG-TEST-0221 | Insecure Random API Usage |
+| MASTG-TEST-0016 | Testing Random Number Generation (Android) |
+| MASTG-TEST-0015 | Testing the Purposes of Keys (Android) |
+| MASTG-TEST-0061 | Verifying the Configuration of Cryptographic Standard Algorithms (iOS) |
+| MASTG-TEST-0063 | Testing Random Number Generation (iOS) |
+| MASTG-TEST-0062 | Testing Key Management (iOS) |
+| MASTG-TEST-0221 | Broken Symmetric Encryption Algorithms (Android) |
+| MASTG-TEST-0212 | Use of Hardcoded Cryptographic Keys in Code (Android) |
+| MASTG-TEST-0204 | Insecure Random API Usage (Android) |
 
 ### MASWE Weakness Coverage
 

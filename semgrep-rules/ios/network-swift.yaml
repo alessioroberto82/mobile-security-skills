@@ -15,7 +15,7 @@ rules:
       Fix: Remove NSAllowsArbitraryLoads from Info.plist and use 
       NSExceptionDomains only for specific, justified exemptions.
 
-      MASTG Reference: MASTG-TEST-0201 (iOS: Network Communication)
+      MASTG Reference: MASTG-TEST-0322 (ATS Configurations Allowing Cleartext Traffic)
 
     languages: [xml]
     severity: CRITICAL
@@ -34,7 +34,7 @@ rules:
 
       Fix: Use HTTPS for all connections.
 
-      MASTG Reference: MASTG-TEST-0201
+      MASTG Reference: MASTG-TEST-0321 (Hardcoded HTTP URLs)
 
     languages: [swift]
     severity: CRITICAL

@@ -23,6 +23,16 @@ Analyze the codebase at: `$ARGUMENTS`
 
 If no path is provided, analyze the current working directory.
 
+## Limitations
+
+This skill models threats from the source code alone. It cannot see backend trust
+boundaries, infrastructure, or the deployed configuration, so server-side and
+operational threats will be under-represented. STRIDE coverage is systematic but not
+exhaustive — it surfaces threat classes, not a complete enumeration, and it does not
+rank them by real-world likelihood for your threat actors. Treat the output as input
+to a human threat-modelling session, not as its conclusion. Re-run it when the
+architecture changes; a threat model is only valid for the design it was built from.
+
 ## Procedure
 
 ### Phase 1: Application Profiling

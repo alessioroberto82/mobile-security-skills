@@ -15,7 +15,7 @@ rules:
       Fix: Use environment variables, Info.plist configuration, 
       or secure API key retrieval at runtime.
 
-      MASTG Reference: MASTG-TEST-0052 (iOS: Testing Local Storage)
+      MASTG Reference: MASTG-TEST-0213 (Use of Hardcoded Cryptographic Keys in Code)
 
     languages: [swift]
     severity: CRITICAL

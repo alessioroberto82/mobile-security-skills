@@ -14,7 +14,7 @@ rules:
       Fix: Use SHA-256 or SHA-3 for hashing, or HMAC-SHA256 for 
       message authentication codes.
 
-      MASTG Reference: MASTG-TEST-0301 (Weak Cryptography)
+      MASTG Reference: MASTG-TEST-0014 (Testing the Configuration of Cryptographic Standard Algorithms)
 
     languages: [kotlin, java]
     severity: CRITICAL
@@ -31,7 +31,7 @@ rules:
 
       Fix: Use AES-256-GCM or AES-256-CBC+HMAC.
 
-      MASTG Reference: MASTG-TEST-0301
+      MASTG Reference: MASTG-TEST-0221 (Broken Symmetric Encryption Algorithms)
 
     languages: [kotlin, java]
     severity: CRITICAL
@@ -47,7 +47,7 @@ rules:
 
       Fix: Use AES/GCM or AES/CBC with HMAC and random IV.
 
-      MASTG Reference: MASTG-TEST-0301
+      MASTG Reference: MASTG-TEST-0232 (Broken Symmetric Encryption Modes)
 
     languages: [kotlin, java]
     severity: CRITICAL
@@ -67,7 +67,7 @@ rules:
       Fix: Use SecureRandom for generating cryptographic keys, 
       tokens, and nonces.
 
-      MASTG Reference: MASTG-TEST-0307 (Random Number Generation)
+      MASTG Reference: MASTG-TEST-0204 (Insecure Random API Usage)
 
     languages: [kotlin, java]
     severity: HIGH
