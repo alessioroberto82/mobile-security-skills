@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mobile Threat Model"
+  short_description: "Create a comprehensive threat model for a mobile application using STRIDE..."
+policy:
+  allow_implicit_invocation: false

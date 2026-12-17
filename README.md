@@ -1,6 +1,6 @@
 # Mobile Security Skills — MASVS/MASTG
 
-Twelve Claude Code skills for auditing Android and iOS source code against OWASP MASVS v2, plus a small set of Semgrep rules for the same checks in CI.
+Twelve mobile security skills for auditing Android and iOS source code against OWASP MASVS v2, plus a small set of Semgrep rules for the same checks in CI. The skills are distributed for Claude Code and Codex.
 
 Everything here is **static analysis** — pattern matching and LLM reasoning over source. It finds indicators, not proof. No dynamic testing, no runtime instrumentation, no compliance determination. Findings need verification.
 
@@ -14,6 +14,23 @@ Everything here is **static analysis** — pattern matching and LLM reasoning ov
 Skills are then invoked namespaced, e.g. `/mobile-security-skills:secure-storage-audit ./app/src/main`.
 
 Or copy `skills/` into `~/.claude/skills/` to use them unnamespaced.
+
+## Codex
+
+Codex discovers repository skills under `.agents/skills/`. The Codex-compatible
+versions in that directory are generated from `skills/`, preserving the Claude
+Code plugin as the source of truth.
+
+After editing a source skill, regenerate the Codex versions:
+
+```bash
+python3 scripts/sync-codex-skills.py
+```
+
+In Codex CLI or the IDE extension, use `/skills` to inspect available skills,
+or invoke one explicitly, for example `$secure-storage-audit`. `mobile-threat-model`,
+`masvs-checklist`, and `mobile-pentest-plan` are configured for explicit invocation
+only.
 
 ## Skills
 

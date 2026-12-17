@@ -1,0 +1,5 @@
+interface:
+  display_name: "Masvs Checklist"
+  short_description: "Generate a MASVS v2 compliance checklist with MASTG test mappings for a..."
+policy:
+  allow_implicit_invocation: false
