@@ -146,6 +146,7 @@ recording, shoulder surfing, or overlay attacks.
 | MASWE-0038 | Insufficient Protection of Sensitive Data from Screenshots or Screen Recordings |
 | MASWE-0039 | App Vulnerable to Overlay Attacks |
 | MASWE-0040 | Sensitive Data Leaked via Accessibility Services |
+| MASWE-0018 | Lack of Authentication or Authorization on App Components |
 
 ## Output Format
 
