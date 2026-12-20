@@ -118,7 +118,7 @@ Search for patterns indicating re-authentication requirements before these opera
 
 ### MASWE Weakness Coverage
 
-*Weakness IDs from [MASWE catalog](https://mas.owasp.org/MASWE/) v2.0 (August 2026)*
+*Weakness IDs and titles adapted from the [OWASP MASWE catalog](https://mas.owasp.org/MASWE/) (commit ec6ba42, licensed CC BY-SA 4.0)*
 
 | Weakness ID | Description |
 |-------------|-------------|

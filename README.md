@@ -155,6 +155,6 @@ semgrep --config p/mobsfscan --config semgrep-rules/ path/to/app
 
 MIT.
 
-The MASWE catalog embedded in `maswe-mapper` is adapted from [OWASP MASWE](https://github.com/OWASP/maswe) (commit ec6ba42), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); that table stays under the same licence. The steps of `maswe-mapper` follow the skill of the same name in [dweinstein/mobile-security-skills](https://github.com/dweinstein/mobile-security-skills).
+The MASWE catalog embedded in `maswe-mapper`, and the MASWE weakness titles in the audit skills' "MASWE Weakness Coverage" tables, are adapted from [OWASP MASWE](https://github.com/OWASP/maswe) (commit ec6ba42), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); those tables stay under the same licence. The steps of `maswe-mapper` follow the skill of the same name in [dweinstein/mobile-security-skills](https://github.com/dweinstein/mobile-security-skills).
 
 `mobile-security-router` adapts the finding format from [OWASP secure-agent-playbook](https://github.com/OWASP/secure-agent-playbook) (`templates/finding.md`, commit 65d4efd), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

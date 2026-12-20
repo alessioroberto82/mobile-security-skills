@@ -1,6 +1,6 @@
 {
   "name": "mobile-security-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Mobile app security review for Claude Code: a router that picks the right skills and returns one merged report, plus MASTG-based skills for all OWASP MASVS v2 categories.",
   "author": {
     "name": "Alessio Roberto",
