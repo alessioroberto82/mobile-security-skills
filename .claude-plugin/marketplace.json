@@ -4,12 +4,12 @@
     "name": "Alessio Roberto",
     "url": "https://github.com/alessioroberto82"
   },
-  "description": "MASTG-based mobile app security testing skills for Claude Code, covering all OWASP MASVS v2 categories.",
+  "description": "Mobile app security review for Claude Code: a router that picks the right skills and returns one merged report, plus MASTG-based skills for all OWASP MASVS v2 categories.",
   "plugins": [
     {
       "name": "mobile-security-skills",
       "source": "./",
-      "description": "MASTG-based mobile app security testing skills for Claude Code, covering all OWASP MASVS v2 categories."
+      "description": "Mobile app security review for Claude Code: a router that picks the right skills and returns one merged report, plus MASTG-based skills for all OWASP MASVS v2 categories."
     }
   ]
 }
