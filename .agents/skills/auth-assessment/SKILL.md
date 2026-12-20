@@ -100,12 +100,14 @@ Search for patterns indicating re-authentication requirements before these opera
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0018 | Testing Biometric Authentication (Android) |
-| MASTG-TEST-0017 | Testing Confirm Credentials (Android) |
-| MASTG-TEST-0064 | Testing Biometric Authentication (iOS) |
+| MASTG-TEST-0326 | References to APIs Allowing Fallback to Non-Biometric Authentication (Android) |
 | MASTG-TEST-0327 | References to APIs for Event-Bound Biometric Authentication (Android) |
 | MASTG-TEST-0328 | References to APIs Detecting Biometric Enrollment Changes (Android) |
+| MASTG-TEST-0329 | References to APIs Enforcing Authentication without Explicit User Action (Android) |
+| MASTG-TEST-0330 | References to APIs for Keys used in Biometric Authentication with Extended Validity Duration (Android) |
 | MASTG-TEST-0266 | References to APIs for Event-Bound Biometric Authentication (iOS) |
+| MASTG-TEST-0268 | References to APIs Allowing Fallback to Non-Biometric Authentication (iOS) |
+| MASTG-TEST-0270 | References to APIs Detecting Biometric Enrollment Changes (iOS) |
 
 ### MASWE Weakness Coverage
 

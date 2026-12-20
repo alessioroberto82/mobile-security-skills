@@ -108,14 +108,16 @@ recording, shoulder surfing, or overlay attacks.
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0028 | Testing Deep Links (Android) |
+| MASTG-TEST-0393 | Use of Unverified App Links (Android) |
 | MASTG-TEST-0394 | Missing Input Validation in Custom URL Scheme Handlers (Android) |
-| MASTG-TEST-0032 | Testing WebView Protocol Handlers (Android) |
-| MASTG-TEST-0031 | Testing JavaScript Execution in WebViews (Android) |
+| MASTG-TEST-0250 | References to Content Provider Access in WebViews (Android) |
 | MASTG-TEST-0252 | References to Local File Access in WebViews (Android) |
-| MASTG-TEST-0070 | Testing Universal Links (iOS) |
-| MASTG-TEST-0077 | Testing WebView Protocol Handlers (iOS) |
-| MASTG-TEST-0076 | Testing iOS WebViews (iOS) |
+| MASTG-TEST-0334 | Native Code Exposed Through WebViews (Android) |
+| MASTG-TEST-0395 | Missing Input Validation in Universal Link Handlers (iOS) |
+| MASTG-TEST-0335 | WebView File Origin Access Relaxed by Configuration (iOS) |
+| MASTG-TEST-0331 | Use of Deprecated WebView APIs (iOS) |
+| MASTG-TEST-0332 | Attacker-Controlled URI in WebViews (iOS) |
+| MASTG-TEST-0333 | Overly Broad File Read Access in WebViews (iOS) |
 | MASTG-TEST-0355 | References to Unauthorized Database Access through Content Providers (Android) |
 | MASTG-TEST-0366 | Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality (Android) |
 

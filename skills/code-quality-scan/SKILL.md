@@ -116,13 +116,13 @@ Search for injection vulnerability patterns:
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0025 | Testing for Injection Flaws (Android) |
-| MASTG-TEST-0027 | Testing for URL Loading in WebViews (Android) |
-| MASTG-TEST-0034 | Testing Object Persistence (Android) |
+| MASTG-TEST-0339 | SQL Injection in Content Providers (Android) |
+| MASTG-TEST-0398 | References to WebViewClient URL Loading Handlers (Android) |
+| MASTG-TEST-0399 | SafeBrowsing Disabled (Android) |
+| MASTG-TEST-0337 | References to Object Deserialization of Untrusted Data (Android) |
 | MASTG-TEST-0272 | Identify Dependencies with Known Vulnerabilities in the Android Project (Android) |
-| MASTG-TEST-0002 | Testing Local Storage for Input Validation (Android) |
 | MASTG-TEST-0245 | References to Platform Version APIs (Android) |
-| MASTG-TEST-0036 | Testing Enforced Updating (Android) |
+| MASTG-TEST-0392 | References to Enforced Updating APIs (Android) |
 
 ### MASWE Weakness Coverage
 

@@ -122,13 +122,12 @@ Search for jailbreak detection:
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0045 | Testing Root Detection (Android) |
-| MASTG-TEST-0046 | Testing Anti-Debugging Detection (Android) |
-| MASTG-TEST-0047 | Testing File Integrity Checks (Android) |
-| MASTG-TEST-0048 | Testing Reverse Engineering Tools Detection (Android) |
-| MASTG-TEST-0051 | Testing Obfuscation (Android) |
-| MASTG-TEST-0050 | Testing Runtime Integrity Checks (Android) |
-| MASTG-TEST-0049 | Testing Emulator Detection (Android) |
+| MASTG-TEST-0324 | References to Root Detection Mechanisms (Android) |
+| MASTG-TEST-0338 | References to Storage Integrity Check APIs (Android) |
+| MASTG-TEST-0048 | Testing Reverse Engineering Tools Detection (Android) — deprecated, no static equivalent |
+| MASTG-TEST-0369 | Insufficient Obfuscation of Security-Relevant Native Code (Android) |
+| MASTG-TEST-0050 | Testing Runtime Integrity Checks (Android) — deprecated, no static equivalent |
+| MASTG-TEST-0049 | Testing Emulator Detection (Android) — deprecated, no static equivalent |
 | MASTG-TEST-0368 | Insufficient Obfuscation of Security-Relevant Java/Kotlin Code (Android) |
 | MASTG-TEST-0352 | References to Debugging Detection APIs (Android) |
 

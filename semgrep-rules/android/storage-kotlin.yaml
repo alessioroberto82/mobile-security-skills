@@ -36,7 +36,7 @@ rules:
       Fix: Use EncryptedSharedPreferences (androidx.security.crypto) 
       for sensitive data.
 
-      MASTG Reference: MASTG-TEST-0001 (Testing Local Storage for Sensitive Data)
+      MASTG Reference: MASTG-TEST-0287 (Runtime Storage of Unencrypted Data via the SharedPreferences API; dynamic, no static equivalent)
 
     languages: [kotlin, java]
     severity: WARNING
@@ -55,7 +55,7 @@ rules:
       Fix: Remove logs containing passwords, tokens, or PII. Use 
       BuildConfig.DEBUG wrapper for development-only logs.
 
-      MASTG Reference: MASTG-TEST-0003 (Testing Logs for Sensitive Data)
+      MASTG Reference: MASTG-TEST-0231 (References to Logging APIs)
 
     languages: [kotlin, java]
     severity: MEDIUM

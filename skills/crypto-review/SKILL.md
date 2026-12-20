@@ -102,15 +102,18 @@ Search aggressively for:
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0013 | Testing Symmetric Cryptography (Android) |
-| MASTG-TEST-0016 | Testing Random Number Generation (Android) |
-| MASTG-TEST-0015 | Testing the Purposes of Keys (Android) |
-| MASTG-TEST-0061 | Verifying the Configuration of Cryptographic Standard Algorithms (iOS) |
-| MASTG-TEST-0063 | Testing Random Number Generation (iOS) |
-| MASTG-TEST-0062 | Testing Key Management (iOS) |
-| MASTG-TEST-0221 | Broken Symmetric Encryption Algorithms (Android) |
 | MASTG-TEST-0212 | Use of Hardcoded Cryptographic Keys in Code (Android) |
+| MASTG-TEST-0221 | Broken Symmetric Encryption Algorithms (Android) |
+| MASTG-TEST-0309 | References to Reused Initialization Vectors in Symmetric Encryption (Android) |
 | MASTG-TEST-0204 | Insecure Random API Usage (Android) |
+| MASTG-TEST-0205 | Non-random Sources Usage (Android) |
+| MASTG-TEST-0307 | References to Asymmetric Key Pairs Used For Multiple Purposes (Android) |
+| MASTG-TEST-0209 | Insufficient Key Sizes (iOS) |
+| MASTG-TEST-0210 | Broken Symmetric Encryption Algorithms (iOS) |
+| MASTG-TEST-0211 | Broken Hashing Algorithms (iOS) |
+| MASTG-TEST-0311 | Insecure Random API Usage (iOS) |
+| MASTG-TEST-0213 | Use of Hardcoded Cryptographic Keys in Code (iOS) |
+| MASTG-TEST-0214 | Hardcoded Cryptographic Keys in Files (iOS) |
 
 ### MASWE Weakness Coverage
 

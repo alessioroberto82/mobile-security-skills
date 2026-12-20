@@ -14,7 +14,7 @@ rules:
       Fix: Use SHA-256 or SHA-3 for hashing, or HMAC-SHA256 for 
       message authentication codes.
 
-      MASTG Reference: MASTG-TEST-0014 (Testing the Configuration of Cryptographic Standard Algorithms)
+      MASTG Reference: none (MASTG-TEST-0014 is deprecated; no active static MASTG test covers weak hashing)
 
     languages: [kotlin, java]
     severity: CRITICAL
