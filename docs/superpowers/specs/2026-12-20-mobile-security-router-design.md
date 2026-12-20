@@ -11,9 +11,9 @@ One entry point for mobile security reviews. It picks between this plugin's skil
 - Keep the MASWE reference on every finding; dedupe on the MASVS control and location, never on MASTG or MASWE IDs.
 
 ## Non-goals
-- No mention of `maswe-mapper` (phase 3 adds its route).
+- (Phase 2 only) no mention of `maswe-mapper`; phase 3 added its route, see the phase 3 notes below.
 - Does not edit the nine audit skills; they keep their own output formats (option A).
-- Does not normalise MASWE IDs between OWASP's bundle (MASTG 31cec00, before the Aug 2026 renumbering) and this plugin's (current catalog). Phase 3.
+- (Phase 2 only; superseded in phase 3, see 18) Does not normalise MASWE IDs between OWASP's bundle (MASTG 31cec00, before the Aug 2026 renumbering) and this plugin's (current catalog).
 
 ## Approaches considered
 - **A (chosen by the user):** the router is the only writer; it runs the skills, then rewrites their findings into the OWASP format and merges. One new file; works in Codex and in the fallback because the template lives inside the router. Cost: more tokens, some risk of losing detail in the rewrite.
@@ -45,7 +45,7 @@ One entry point for mobile security reviews. It picks between this plugin's skil
 9. Guidance answers (`secure-mobile-dev-guide`) skip the OWASP format.
 10. Threat model, pentest plan and checklist print the command instead of running (they are explicit-only).
 11. Silence about a missing `mobile-code-review` in every section, including "Reviewed with" and "Not covered". Alternative: one neutral line.
-12. MASWE IDs from OWASP (older numbering) and from this plugin are kept as given; one finding can carry both until phase 3.
+12. (Superseded in phase 3, see 18.)
 13. Default PR target when none is given: `git diff <default-branch>...HEAD`.
 14. Codex output is generated but untested, including the `$mobile-threat-model` form.
 15. No version bump (1.3.0), no push, no PR; work is on local branch `feat/router`.
@@ -54,3 +54,14 @@ One entry point for mobile security reviews. It picks between this plugin's skil
 
 ## Left to the builder
 Wording, exact group signal lists, section layout of the router.
+
+## Phase 3: maswe-mapper (decisions made without the user)
+18. Evidence: of the 132 tests in OWASP's bundled MASTG data that I could compare with MASTG 57813a2, 0 cite the same MASWE ID as the current catalog, and 13 cited IDs no longer exist (MASWE renumbered in Aug 2026, 118 to 78 IDs). So the router now runs `maswe-mapper` on only the findings that came from `mobile-code-review`, whenever it contributed (this plugin's skills keep their verified IDs), and keeps a differing source ID as `(source cited: ...)`. When only this plugin's skills contributed, their MASWE IDs (verified against the current catalog) are kept. Alternative: only run it on request.
+19. `maswe-mapper` is written fresh, not copied, but follows the steps and output sections of `dweinstein/mobile-security-skills` (credited in the skill and README): upstream's embedded catalog is the old 118-ID one and its link format (`/MASWE/<ID>/`) is wrong; the verified format is `https://mas.owasp.org/MASWE/<Group>/<ID>/`. It treats every cited MASWE ID as untrusted and re-maps by meaning.
+20. The catalog is generated, not typed: `scripts/render-maswe-catalog.py <maswe-checkout> <commit> --write|--check`, pinned to MASWE `ec6ba42` (Dec 2026). Embedded in `SKILL.md` because the Codex sync copies only `SKILL.md`.
+21. The 10 control-to-MASWE pairs in `masvs-checklist` were wrong against the catalog; I moved each weakness to the control the catalog maps it to (e.g. MASWE-0024/0025 from AUTH-1 to AUTH-3, MASWE-0074/0075 from PRIVACY-2 to PRIVACY-3). The checklist still lists a subset of each control's weaknesses (the catalog maps more, e.g. 15 to STORAGE-2); not expanded.
+22. New router row 3 (map findings to MASWE); rows renumbered.
+23. `maswe-mapper` has no `Write` tool and does not edit reports; it returns a column for the user to paste.
+24. Licence: the embedded catalog is OWASP MASWE content, CC BY-SA 4.0 (share-alike); the table keeps that licence while the repository stays MIT, stated in the skill and the README. Alternative: do not embed, read the catalog at run time (needs network or a local checkout, and breaks Codex use). The MASWE titles already present in the other skills' MASWE tables (from an earlier commit) are not re-attributed.
+25. `--check` of `render-maswe-catalog.py` now also fails on a MASWE ID in `skills/` that is not in the catalog, or a checklist row whose MASWE is mapped to another control by the catalog.
+26. Not done: the MASWE pin is not tied to the MASTG pin.

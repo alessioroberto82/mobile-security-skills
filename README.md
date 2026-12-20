@@ -1,6 +1,6 @@
 # Mobile Security Skills — MASVS/MASTG
 
-One command for mobile security reviews of Android and iOS source code against OWASP MASVS v2: the **router** picks the right skills for your request and returns one merged report. Behind it sit twelve MASVS/MASTG skills you can also run directly, and a small set of Semgrep rules for CI. Distributed for Claude Code and Codex.
+One command for mobile security reviews of Android and iOS source code against OWASP MASVS v2: the **router** picks the right skills for your request and returns one merged report. Behind it sit thirteen skills you can also run directly (twelve MASVS/MASTG skills and a MASWE mapper), and a small set of Semgrep rules for CI. Distributed for Claude Code and Codex.
 
 Everything here is **static analysis** — pattern matching and LLM reasoning over source. It finds indicators, not proof. No dynamic testing, no runtime instrumentation, no compliance determination. Findings need verification.
 
@@ -32,10 +32,13 @@ You describe what you want; the router decides which skills to run. It is explic
 | Audit a whole app | OWASP `mobile-code-review` (if installed), then the MASVS skill for each area with a HIGH or CRITICAL finding. Without OWASP: the eight audit skills in order |
 | One MASVS area ("crypto only") | that area's skill only |
 | "How do I implement X securely" | `secure-mobile-dev-guide` |
+| Add or fix MASWE IDs on findings | `maswe-mapper` |
 | Threat model, pentest plan, checklist | the router prints the command to run (those three are explicit-only) |
 | Not mobile code | it says so and asks one question |
 
 **One report, always in OWASP finding format** (severity, ID, MASVS/MASWE/MASTG references, location, impact, evidence, remediation, confidence). When two skills flag the same weakness at the same place, you get one finding with the higher severity and a divergence note. Fields a skill did not provide read `Not provided by <skill>`.
+
+**MASWE IDs are re-mapped.** OWASP's bundled data uses MASWE numbering from before August 2026 (a comparison of 132 of its tests with MASTG commit 57813a2 found none citing the same MASWE ID as the current catalog), so when `mobile-code-review` contributes, the router runs `maswe-mapper` on the merged findings and shows the current IDs.
 
 **OWASP's skill is optional.** If [`mobile-code-review`](https://github.com/owasp/secure-agent-playbook) is installed (`npx skills add https://github.com/owasp/secure-agent-playbook --skill mobile-code-review`), the router uses it for PRs and full audits. If not, it uses this plugin's skills and says nothing about it.
 
@@ -60,7 +63,7 @@ for explicit invocation only.
 
 ## The skills behind the router
 
-One skill per MASVS v2 category, plus four cross-cutting ones. Run any of them directly, e.g. `/mobile-security-skills:secure-storage-audit ./app/src/main`.
+One skill per MASVS v2 category, plus five cross-cutting ones. Run any of them directly, e.g. `/mobile-security-skills:secure-storage-audit ./app/src/main`.
 
 | Skill | MASVS category |
 |---|---|
@@ -76,10 +79,20 @@ One skill per MASVS v2 category, plus four cross-cutting ones. Run any of them d
 | `mobile-threat-model` | all — STRIDE threat model |
 | `mobile-pentest-plan` | all — MASTG-based test plan |
 | `secure-mobile-dev-guide` | all — implementation guidance |
+| `maswe-mapper` | all — maps findings to current MASWE IDs and corrects old ones |
 
-The nine audit skills map their findings to MASTG test IDs and MASWE weakness IDs (MASTG pinned to commit 57813a2, 6 December 2026; MASWE pinned to v2.0, August 2026). `mobile-pentest-plan` and `mobile-threat-model` do not.
+The nine audit skills map their findings to MASTG test IDs and MASWE weakness IDs (MASTG pinned to commit 57813a2, 6 December 2026; MASWE pinned to commit ec6ba42, December 2026). `mobile-pentest-plan` and `mobile-threat-model` do not.
 
 The skill tables list active static MASTG tests. A test that is dynamic-only is marked "dynamic"; one without a static replacement is marked "deprecated, no static equivalent".
+
+### Checking MASWE references
+
+`maswe-mapper` embeds the MASWE catalog (78 weaknesses, commit `ec6ba42`, after the August 2026 renumbering). To regenerate or verify it:
+
+```bash
+git clone --filter=blob:none https://github.com/OWASP/maswe /tmp/maswe
+python3 scripts/render-maswe-catalog.py /tmp/maswe ec6ba42 --check   # or --write
+```
 
 ### Checking MASTG references
 
@@ -141,5 +154,7 @@ semgrep --config p/mobsfscan --config semgrep-rules/ path/to/app
 ## License
 
 MIT.
+
+The MASWE catalog embedded in `maswe-mapper` is adapted from [OWASP MASWE](https://github.com/OWASP/maswe) (commit ec6ba42), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); that table stays under the same licence. The steps of `maswe-mapper` follow the skill of the same name in [dweinstein/mobile-security-skills](https://github.com/dweinstein/mobile-security-skills).
 
 `mobile-security-router` adapts the finding format from [OWASP secure-agent-playbook](https://github.com/OWASP/secure-agent-playbook) (`templates/finding.md`, commit 65d4efd), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

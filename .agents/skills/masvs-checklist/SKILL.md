@@ -63,9 +63,9 @@ Treat the priorities below as defaults to be adjusted for the app's threat model
 
 | # | Control | Priority | Status | MASTG Tests | MASWE Weaknesses | Notes |
 |---|---------|----------|--------|-------------|------------------|-------|
-| MASVS-AUTH-1 | Secure authentication/authorization protocols | Required | Pending | no MASTG test, manual review | MASWE-0018, MASWE-0019, MASWE-0024, MASWE-0025 | |
+| MASVS-AUTH-1 | Secure authentication/authorization protocols | Required | Pending | no MASTG test, manual review | MASWE-0018, MASWE-0019 | |
 | MASVS-AUTH-2 | Secure local authentication | Required | Pending | MASTG-TEST-0327 (Android), MASTG-TEST-0330 (Android), MASTG-TEST-0326 (Android), MASTG-TEST-0328 (Android), MASTG-TEST-0329 (Android), MASTG-TEST-0266 (iOS), MASTG-TEST-0268 (iOS), MASTG-TEST-0270 (iOS) | MASWE-0020, MASWE-0021, MASWE-0022 | |
-| MASVS-AUTH-3 | Additional auth for sensitive operations | Tier 3 | Pending | no MASTG test, manual review | MASWE-0023 | |
+| MASVS-AUTH-3 | Additional auth for sensitive operations | Tier 3 | Pending | no MASTG test, manual review | MASWE-0023, MASWE-0024, MASWE-0025 | |
 
 ### MASVS-NETWORK: Network Communication
 
@@ -88,15 +88,15 @@ Treat the priorities below as defaults to be adjusted for the app's threat model
 |---|---------|----------|--------|-------------|------------------|-------|
 | MASVS-CODE-1 | App requires up-to-date platform version | Tier 3 | Pending | MASTG-TEST-0245 | MASWE-0041, MASWE-0042 | |
 | MASVS-CODE-2 | App has mechanism for enforcing updates | Tier 3 | Pending | MASTG-TEST-0392 (Android) | MASWE-0043 | |
-| MASVS-CODE-3 | No components with known vulnerabilities | Required | Pending | MASTG-TEST-0272 | MASWE-0044, MASWE-0045, MASWE-0046 | |
-| MASVS-CODE-4 | App validates and sanitizes all inputs | Required | Pending | MASTG-TEST-0339 (Android) | MASWE-0047 through MASWE-0050 | |
+| MASVS-CODE-3 | No components with known vulnerabilities | Required | Pending | MASTG-TEST-0272 | MASWE-0044, MASWE-0045, MASWE-0046, MASWE-0047, MASWE-0048 | |
+| MASVS-CODE-4 | App validates and sanitizes all inputs | Required | Pending | MASTG-TEST-0339 (Android) | MASWE-0049, MASWE-0050 | |
 
 ### MASVS-RESILIENCE: Reverse Engineering Resilience
 
 | # | Control | Priority | Status | MASTG Tests | MASWE Weaknesses | Notes |
 |---|---------|----------|--------|-------------|------------------|-------|
-| MASVS-RESILIENCE-1 | Platform integrity validation | Tier 3 | Pending | MASTG-TEST-0324 (Android) | MASWE-0051 through MASWE-0055 | |
-| MASVS-RESILIENCE-2 | Anti-tampering mechanisms | Tier 3 | Pending | MASTG-TEST-0338 (Android), MASTG-TEST-0050 (Android, deprecated, no static equivalent) | MASWE-0056, MASWE-0057, MASWE-0058 | |
+| MASVS-RESILIENCE-1 | Platform integrity validation | Tier 3 | Pending | MASTG-TEST-0324 (Android) | MASWE-0051 through MASWE-0054 | |
+| MASVS-RESILIENCE-2 | Anti-tampering mechanisms | Tier 3 | Pending | MASTG-TEST-0338 (Android), MASTG-TEST-0050 (Android, deprecated, no static equivalent) | MASWE-0055, MASWE-0056, MASWE-0057, MASWE-0058 | |
 | MASVS-RESILIENCE-3 | Anti-static analysis mechanisms | Tier 3 | Pending | MASTG-TEST-0368 (Android), MASTG-TEST-0369 (Android) | MASWE-0059, MASWE-0060, MASWE-0061, MASWE-0062 | |
 | MASVS-RESILIENCE-4 | Anti-dynamic analysis techniques | Tier 3 | Pending | MASTG-TEST-0352 (Android) | MASWE-0063, MASWE-0064, MASWE-0065 | |
 
@@ -104,9 +104,9 @@ Treat the priorities below as defaults to be adjusted for the app's threat model
 
 | # | Control | Priority | Status | MASTG Tests | MASWE Weaknesses | Notes |
 |---|---------|----------|--------|-------------|------------------|-------|
-| MASVS-PRIVACY-1 | App minimizes access to sensitive data | Required | Pending | MASTG-TEST-0254 (Android) | MASWE-0066, MASWE-0069 | |
-| MASVS-PRIVACY-2 | App prevents user identification | Tier 3 | Pending | no MASTG test, manual review | MASWE-0067, MASWE-0068, MASWE-0074, MASWE-0075 | |
-| MASVS-PRIVACY-3 | Transparent data collection/usage | Required | Pending | MASTG-TEST-0318, MASTG-TEST-0281 | MASWE-0070, MASWE-0071, MASWE-0072, MASWE-0073 | |
+| MASVS-PRIVACY-1 | App minimizes access to sensitive data | Required | Pending | MASTG-TEST-0254 (Android) | MASWE-0066, MASWE-0073 | |
+| MASVS-PRIVACY-2 | App prevents user identification | Tier 3 | Pending | no MASTG test, manual review | MASWE-0067, MASWE-0068, MASWE-0069, MASWE-0070, MASWE-0071 | |
+| MASVS-PRIVACY-3 | Transparent data collection/usage | Required | Pending | MASTG-TEST-0318, MASTG-TEST-0281 | MASWE-0072, MASWE-0073, MASWE-0074, MASWE-0075 | |
 | MASVS-PRIVACY-4 | User control over their data | Tier 3 | Pending | no MASTG test, manual review | MASWE-0076, MASWE-0077, MASWE-0078 | |
 
 ### Step 3: Pre-Populate Status from Code Analysis
