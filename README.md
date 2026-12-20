@@ -1,6 +1,6 @@
 # Mobile Security Skills — MASVS/MASTG
 
-Thirteen mobile security skills for auditing Android and iOS source code against OWASP MASVS v2, plus a small set of Semgrep rules for the same checks in CI. The skills are distributed for Claude Code and Codex.
+One command for mobile security reviews of Android and iOS source code against OWASP MASVS v2: the **router** picks the right skills for your request and returns one merged report. Behind it sit twelve MASVS/MASTG skills you can also run directly, and a small set of Semgrep rules for CI. Distributed for Claude Code and Codex.
 
 Everything here is **static analysis** — pattern matching and LLM reasoning over source. It finds indicators, not proof. No dynamic testing, no runtime instrumentation, no compliance determination. Findings need verification.
 
@@ -11,9 +11,35 @@ Everything here is **static analysis** — pattern matching and LLM reasoning ov
 /plugin install mobile-security-skills
 ```
 
-Skills are then invoked namespaced, e.g. `/mobile-security-skills:secure-storage-audit ./app/src/main`.
+Skills are invoked namespaced, e.g. `/mobile-security-skills:mobile-security-router review this PR`.
 
 Or copy `skills/` into `~/.claude/skills/` to use them unnamespaced.
+
+## Start here: the router
+
+```
+/mobile-security-skills:mobile-security-router review this PR
+/mobile-security-skills:mobile-security-router audit ./app
+/mobile-security-skills:mobile-security-router crypto only, ./app
+/mobile-security-skills:mobile-security-router how should I store the auth token on Android?
+```
+
+You describe what you want; the router decides which skills to run. It is explicit-only: it never starts on its own.
+
+| Your request | What runs |
+|---|---|
+| Review a PR or diff | OWASP `mobile-code-review` on the diff (if installed), then the MASVS skill for each area the diff touches |
+| Audit a whole app | OWASP `mobile-code-review` (if installed), then the MASVS skill for each area with a HIGH or CRITICAL finding. Without OWASP: the eight audit skills in order |
+| One MASVS area ("crypto only") | that area's skill only |
+| "How do I implement X securely" | `secure-mobile-dev-guide` |
+| Threat model, pentest plan, checklist | the router prints the command to run (those three are explicit-only) |
+| Not mobile code | it says so and asks one question |
+
+**One report, always in OWASP finding format** (severity, ID, MASVS/MASWE/MASTG references, location, impact, evidence, remediation, confidence). When two skills flag the same weakness at the same place, you get one finding with the higher severity and a divergence note. Fields a skill did not provide read `Not provided by <skill>`.
+
+**OWASP's skill is optional.** If [`mobile-code-review`](https://github.com/owasp/secure-agent-playbook) is installed (`npx skills add https://github.com/owasp/secure-agent-playbook --skill mobile-code-review`), the router uses it for PRs and full audits. If not, it uses this plugin's skills and says nothing about it.
+
+Know the area already? Run its skill directly (see below). In Codex: `$mobile-security-router` (generated, not yet tested in Codex).
 
 ## Codex
 
@@ -32,9 +58,9 @@ or invoke one explicitly, for example `$secure-storage-audit`. `mobile-threat-mo
 `masvs-checklist`, `mobile-pentest-plan` and `mobile-security-router` are configured
 for explicit invocation only.
 
-## Skills
+## The skills behind the router
 
-One skill per MASVS v2 category, plus five cross-cutting ones.
+One skill per MASVS v2 category, plus four cross-cutting ones. Run any of them directly, e.g. `/mobile-security-skills:secure-storage-audit ./app/src/main`.
 
 | Skill | MASVS category |
 |---|---|
@@ -50,7 +76,6 @@ One skill per MASVS v2 category, plus five cross-cutting ones.
 | `mobile-threat-model` | all — STRIDE threat model |
 | `mobile-pentest-plan` | all — MASTG-based test plan |
 | `secure-mobile-dev-guide` | all — implementation guidance |
-| `mobile-security-router` | all — picks the skills for a request (this plugin, plus OWASP `mobile-code-review` when installed) and returns one merged report in OWASP finding format; explicit invocation only |
 
 The nine audit skills map their findings to MASTG test IDs and MASWE weakness IDs (MASTG pinned to commit 57813a2, 6 December 2026; MASWE pinned to v2.0, August 2026). `mobile-pentest-plan` and `mobile-threat-model` do not.
 
