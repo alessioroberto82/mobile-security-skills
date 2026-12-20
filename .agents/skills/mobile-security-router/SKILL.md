@@ -17,16 +17,17 @@ In Claude Code this plugin's skills are namespaced: `mobile-security-skills:cryp
 
 Target: if the request gives no path, use the current directory. For a PR, use the diff the user pasted; otherwise run `git diff <default-branch>...HEAD`.
 
-Check the rows in order; the first match wins. A narrowing wins over the broader row: "this PR, crypto only" is row 5 run on the diff. Rows 1-3 answer directly and skip Steps 2-4 (row 3 returns the guide's own answer unchanged).
+Check the rows in order; the first match wins. A request to review that also asks for MASWE IDs is a review row; Step 3 adds the IDs. A narrowing wins over the broader row: "this PR, crypto only" is row 6 run on the diff. Rows 1-4 answer directly and skip Steps 2-4 (rows 3 and 4 return that skill's own answer unchanged).
 
 | # | Request | OWASP available | OWASP absent |
 |---|---|---|---|
 | 1 | Not mobile code, or nothing to review | say so in one line, ask one question, run nothing | same |
 | 2 | Threat model, pentest plan, compliance checklist | print the command and stop: `/mobile-security-skills:mobile-threat-model`, `/mobile-security-skills:mobile-pentest-plan` or `/mobile-security-skills:masvs-checklist` (Codex: `$mobile-threat-model`, `$mobile-pentest-plan`, `$masvs-checklist`). These three are explicit-only, so you cannot call them | same |
-| 3 | "How do I implement X securely" (guidance, not a review) | `secure-mobile-dev-guide` | same |
-| 4 | Review a PR or diff | `mobile-code-review` on the diff, then the own skill for each group the diff touches (signals below); if no group is touched, only `mobile-code-review` | the own skill for each group the diff touches; if none is touched, say there is nothing security-relevant in the diff |
-| 5 | Review one MASVS category, named or obvious | that category's own skill only | same |
-| 6 | Whole app or module audit | `mobile-code-review`, then the own skill for each group where it reported HIGH or CRITICAL (map each finding to its MASVS group first) | the eight audit skills in order: storage, crypto, auth, network, platform, code, resilience, privacy |
+| 3 | Map or fix MASWE IDs on findings or a report that already exist (no new review) | `maswe-mapper` on those findings | same |
+| 4 | "How do I implement X securely" (guidance, not a review) | `secure-mobile-dev-guide` | same |
+| 5 | Review a PR or diff | `mobile-code-review` on the diff, then the own skill for each group the diff touches (signals below); if no group is touched, only `mobile-code-review` | the own skill for each group the diff touches; if none is touched, say there is nothing security-relevant in the diff |
+| 6 | Review one MASVS category, named or obvious | that category's own skill only | same |
+| 7 | Whole app or module audit | `mobile-code-review`, then the own skill for each group where it reported HIGH or CRITICAL (map each finding to its MASVS group first) | the eight audit skills in order: storage, crypto, auth, network, platform, code, resilience, privacy |
 
 Own skill per MASVS group: `secure-storage-audit`, `crypto-review`, `auth-assessment`, `network-security-check`, `platform-interaction-review`, `code-quality-scan`, `resilience-assessment`, `privacy-audit`.
 
@@ -49,7 +50,7 @@ Invoke each chosen skill one after the other with the Skill tool, passing the sa
 Rewrite every finding into the format below. Then merge:
 - Key = MASVS control + same file + overlapping line range. When a finding has only a component name and no line, key = MASVS control + component.
 - Same key from two sources: one finding. Severity = the higher. If they differ, add `- **Divergence**: <source> rated X, <source> rated Y`.
-- `OWASP Ref` = every MASVS, MASWE and MASTG ID from every source, exactly as the sources gave them. Never drop MASWE IDs and never merge findings because their MASWE or MASTG IDs match.
+- `OWASP Ref` = every MASVS and MASTG ID from every source, as given. MASWE IDs: those from `mobile-code-review` predate the August 2026 renumbering and do not match the current catalog. When it contributed, run `maswe-mapper` on only the findings that came from it and add `maswe-mapper` to "Reviewed with". A finding that also came from one of this plugin's skills keeps that skill's MASWE ID; any other finding takes the mapper's ID. Every other MASWE ID a source cited for the finding stays as `(source cited: MASWE-XXXX)`. Findings only from this plugin's skills keep their MASWE IDs as given. Never merge findings because their MASWE or MASTG IDs match.
 - CWE, CVE and OpenCRE appear only if a source gave them. Never look them up and never invent them.
 - Confidence: keep the source's value (the higher if two sources differ); if the source gave none, use MEDIUM for a matched code pattern with a file and line, LOW otherwise.
 - Impact: use the source's description or risk text. If a source left out Impact, Evidence or Remediation entirely, write `Not provided by <skill>`; never write them yourself.

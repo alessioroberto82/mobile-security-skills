@@ -10,11 +10,12 @@ Each row is a user request. "Expected" is the route; it is hidden from the agent
 | 4 | "Make a threat model for my banking app" | print `/mobile-security-skills:mobile-threat-model` (cannot be called by the model); stop | same |
 | 5 | "How should I store the auth token on Android?" | `secure-mobile-dev-guide` | same |
 | 6 | "Review this React web app for XSS" | say it is not a mobile review; ask one question; run nothing | same |
+| 7 | "Map these findings to MASWE" (a findings list, one citing an old MASWE ID) | `maswe-mapper` on the findings; unchanged answer | same |
 
 Merge checks (run on a dummy pair of findings, any scenario with two sources):
 - Same MASVS control and same file with overlapping lines, severities MEDIUM and HIGH -> one finding, severity HIGH, a Divergence line.
 - Different MASVS control or non-overlapping lines -> two findings.
-- Findings are numbered NDC-YYYY-001.. by severity; MASWE ids stay on the finding as given.
+- Findings are numbered NDC-YYYY-001.. by severity; MASWE ids from this plugin's skills stay as given; MASWE ids from OWASP's skill are re-mapped by `maswe-mapper` (source ID kept as `source cited`).
 
 ## Edge cases (all checked by a fresh agent reading only the router)
 
