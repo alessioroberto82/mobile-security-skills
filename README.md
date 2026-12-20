@@ -42,7 +42,7 @@ You describe what you want; the router decides which skills to run. It is explic
 
 **OWASP's skill is optional.** If [`mobile-code-review`](https://github.com/owasp/secure-agent-playbook) is installed (`npx skills add https://github.com/owasp/secure-agent-playbook --skill mobile-code-review`), the router uses it for PRs and full audits. If not, it uses this plugin's skills and says nothing about it.
 
-Know the area already? Run its skill directly (see below). In Codex: `$mobile-security-router` (generated, not yet tested in Codex).
+Know the area already? Run its skill directly (see below). In Codex: `$mobile-security-router` (generated; run once in Codex CLI 0.178 on a small Android fixture, which produced a merged report; the `$mobile-threat-model` form is untested in Codex).
 
 ## Codex
 

@@ -47,7 +47,7 @@ One entry point for mobile security reviews. It picks between this plugin's skil
 11. Silence about a missing `mobile-code-review` in every section, including "Reviewed with" and "Not covered". Alternative: one neutral line.
 12. (Superseded in phase 3, see 18.)
 13. Default PR target when none is given: `git diff <default-branch>...HEAD`.
-14. Codex output is generated but untested, including the `$mobile-threat-model` form.
+14. Codex output is generated. One Codex CLI 0.178 run of `$mobile-security-router` on a 3-finding Android fixture worked, but it cited a MASTG test (0287, dynamic) that no skill lists; the router now forbids adding MASTG IDs no source gave. The `$mobile-threat-model` form is untested in Codex.
 15. No version bump (1.3.0), no push, no PR; work is on local branch `feat/router`.
 16. Smoke test (OWASP absent, real Skill calls on a tiny Kotlin + manifest fixture) worked end to end: Skill calls load the skill's instructions and the same model follows them, so "findings" are produced inline, not by an independent run. The own skills have no Impact field, so the router maps their description to Impact. The OWASP-present path was NOT run live. The installed plugin cache is still 1.1.0 until Claude Code restarts.
 17. Skipped `superpowers:writing-plans` and a full builder check: single-file change, user had left. `ponytail-review` was run at light depth (no must-fix found).
