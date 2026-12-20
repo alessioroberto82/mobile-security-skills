@@ -88,15 +88,19 @@ Map findings to specific MASTG tests:
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0001 | Testing Local Storage for Sensitive Data (Android) |
-| MASTG-TEST-0052 | Testing Local Data Storage (iOS) |
-| MASTG-TEST-0009 | Testing Backups for Sensitive Data (Android) |
-| MASTG-TEST-0058 | Testing Backups for Sensitive Data (iOS) |
-| MASTG-TEST-0003 | Testing Logs for Sensitive Data (Android) |
-| MASTG-TEST-0053 | Checking Logs for Sensitive Data (iOS) |
-| MASTG-TEST-0200 | Files Written to External Storage (Android) |
-| MASTG-TEST-0296 | Sensitive Data Exposure in Logs (iOS) |
-| MASTG-TEST-0216 | Sensitive Data Not Excluded From Backup (Android) |
+| MASTG-TEST-0202 | References to APIs and Permissions for Accessing External Storage (Android) |
+| MASTG-TEST-0304 | References to Sensitive Data Unencrypted via Android Room Database (Android) |
+| MASTG-TEST-0305 | Sensitive Data Stored Unencrypted via DataStore (Android) |
+| MASTG-TEST-0306 | References to Sensitive Data Stored Unencrypted via Android Room DB (Android) |
+| MASTG-TEST-0300 | References to APIs for Storing Unencrypted Data in Private Storage (iOS) |
+| MASTG-TEST-0303 | References to APIs for Storing Unencrypted Data in Shared Storage (iOS) |
+| MASTG-TEST-0262 | References to Backup Configurations Not Excluding Sensitive Data (Android) |
+| MASTG-TEST-0215 | Sensitive Data Not Marked For Backup Exclusion (iOS) |
+| MASTG-TEST-0231 | References to Logging APIs (Android) |
+| MASTG-TEST-0297 | Sensitive Data Exposure Through Logging APIs (iOS) |
+| MASTG-TEST-0200 | Files Written to External Storage (Android) — dynamic test |
+| MASTG-TEST-0296 | Sensitive Data Exposure in Logs (iOS) — dynamic test |
+| MASTG-TEST-0216 | Sensitive Data Not Excluded From Backup (Android) — dynamic test |
 
 ### MASWE Weakness Coverage
 

@@ -37,7 +37,7 @@ rules:
 
       Fix: Use Keychain (SecItem APIs) or Secure Enclave for sensitive data.
 
-      MASTG Reference: MASTG-TEST-0052
+      MASTG Reference: MASTG-TEST-0300 (References to APIs for Storing Unencrypted Data in Private Storage)
 
     languages: [swift]
     severity: HIGH
@@ -62,7 +62,7 @@ rules:
       Fix: Never log sensitive data. Use conditional logging 
       with #if DEBUG wrapper.
 
-      MASTG Reference: MASTG-TEST-0053
+      MASTG Reference: MASTG-TEST-0297 (Sensitive Data Exposure Through Logging APIs)
 
     languages: [swift]
     severity: MEDIUM

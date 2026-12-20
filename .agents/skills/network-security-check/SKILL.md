@@ -102,15 +102,27 @@ or certificate validation can be bypassed in production builds.
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0019 | Testing Data Encryption on the Network (Android) |
-| MASTG-TEST-0022 | Testing Custom Certificate Stores and Certificate Pinning (Android) |
-| MASTG-TEST-0020 | Testing the TLS Settings (Android) |
-| MASTG-TEST-0021 | Testing Endpoint Identify Verification (Android) |
-| MASTG-TEST-0065 | Testing Data Encryption on the Network (iOS) |
-| MASTG-TEST-0066 | Testing the TLS Settings (iOS) |
-| MASTG-TEST-0067 | Testing Endpoint Identity Verification (iOS) |
+| MASTG-TEST-0233 | Hardcoded HTTP URLs (Android) |
+| MASTG-TEST-0234 | Missing Implementation of Server Hostname Verification with SSLSockets (Android) |
 | MASTG-TEST-0235 | Android App Configurations Allowing Cleartext Traffic (Android) |
+| MASTG-TEST-0237 | Cross-Platform Framework Configurations Allowing Cleartext Traffic (Android) |
+| MASTG-TEST-0239 | Using low-level APIs (e.g. Socket) to set up a custom HTTP connection (Android) |
+| MASTG-TEST-0242 | Missing Certificate Pinning in Network Security Configuration (Android) |
+| MASTG-TEST-0243 | Expired Certificate Pins in the Network Security Configuration (Android) |
+| MASTG-TEST-0217 | Insecure TLS Protocols Explicitly Allowed in Code (Android) |
+| MASTG-TEST-0282 | Unsafe Custom Trust Evaluation (Android) |
 | MASTG-TEST-0283 | Incorrect Implementation of Server Hostname Verification (Android) |
+| MASTG-TEST-0284 | Incorrect SSL Error Handling in WebViews (Android) |
+| MASTG-TEST-0285 | Outdated Android Version Allowing Trust in User-Provided CAs (Android) |
+| MASTG-TEST-0286 | Network Security Configuration Allowing Trust in User-Provided CAs (Android) |
+| MASTG-TEST-0321 | Hardcoded HTTP URLs (iOS) |
+| MASTG-TEST-0322 | App Transport Security Configurations Allowing Cleartext Traffic (iOS) |
+| MASTG-TEST-0342 | References to Weak ATS TLS Policy Exceptions in Info.plist (iOS) |
+| MASTG-TEST-0343 | URLSession TLS Protocol Configuration (iOS) |
+| MASTG-TEST-0344 | Network.framework TLS Protocol Configuration (iOS) |
+| MASTG-TEST-0345 | Embedded or Third-party TLS Stack Configuration (iOS) |
+| MASTG-TEST-0396 | References to URLSessionDelegate Bypassing Certificate Validation (iOS) |
+| MASTG-TEST-0397 | References to WKNavigationDelegate Bypassing Certificate Validation (iOS) |
 
 ### MASWE Weakness Coverage
 

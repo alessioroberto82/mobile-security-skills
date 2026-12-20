@@ -114,9 +114,8 @@ Verify:
 
 | Test ID | Description |
 |---------|-------------|
-| MASTG-TEST-0206 | Undeclared PII in Network Traffic Capture (Android) |
+| MASTG-TEST-0206 | Undeclared PII in Network Traffic Capture (Android) — dynamic test |
 | MASTG-TEST-0254 | Dangerous App Permissions (Android) |
-| MASTG-TEST-0255 | Permission Requests Not Minimized (Android) |
 | MASTG-TEST-0318 | References to SDK APIs Known to Handle Sensitive User Data (Android) |
 | MASTG-TEST-0281 | Undeclared Known Tracking Domains (iOS) |
 
