@@ -53,6 +53,19 @@ One skill per MASVS v2 category, plus four cross-cutting ones.
 
 The nine audit skills map their findings to MASTG test IDs and MASWE weakness IDs (MASTG pinned to commit 57813a2, 6 December 2026; MASWE pinned to v2.0, August 2026). `mobile-pentest-plan` and `mobile-threat-model` do not.
 
+The skill tables list active static MASTG tests. A test that is dynamic-only is marked "dynamic"; one without a static replacement is marked "deprecated, no static equivalent".
+
+### Checking MASTG references
+
+MASTG deprecates and renumbers tests over time. To check every MASTG ID in `skills/`, `semgrep-rules/` and this README against a MASTG commit:
+
+```bash
+git clone --filter=blob:none https://github.com/OWASP/mastg /tmp/mastg
+python3 scripts/check-mastg-ids.py /tmp/mastg 57813a2
+```
+
+It fails on IDs that do not exist, are deprecated, or (in `skills/`) are not static tests. A line that says "deprecated" or "dynamic" is allowed to keep such an ID. When you move the pin, update the commit in the paragraph above and re-run `scripts/sync-codex-skills.py`.
+
 ## Semgrep rules
 
 17 rules across 6 files, covering the subset of the above that pattern-matches reliably: hardcoded secrets, weak hashes (MD5/SHA-1), DES, ECB mode, weak RNG, cleartext HTTP, missing cert pinning, WebView mixed content, ATS disabled, sensitive data in SharedPreferences/UserDefaults, sensitive data in logs, injection risk.
