@@ -133,6 +133,7 @@ or certificate validation can be bypassed in production builds.
 | MASWE-0026 | Network Traffic Not Encrypted |
 | MASWE-0027 | Insecure Certificate Validation |
 | MASWE-0028 | Insecure Identity Pinning |
+| MASWE-0047 | Using Non-Standard APIs for Security-Critical Functionality |
 
 ## Output Format
 

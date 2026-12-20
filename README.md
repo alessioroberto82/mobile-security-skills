@@ -100,7 +100,7 @@ MASTG deprecates and renumbers tests over time. To check every MASTG ID in `skil
 
 ```bash
 git clone --filter=blob:none https://github.com/OWASP/mastg /tmp/mastg
-python3 scripts/check-mastg-ids.py /tmp/mastg 57813a2
+python3 scripts/check-mastg-ids.py /tmp/mastg 57813a2 /tmp/maswe ec6ba42   # also checks each cited test's MASWE ID against the MASWE pin
 ```
 
 It fails on IDs that do not exist, are deprecated, or (in `skills/`) are not static tests. A line that says "deprecated" or "dynamic" is allowed to keep such an ID. When you move the pin, update the commit in the paragraph above and re-run `scripts/sync-codex-skills.py`.

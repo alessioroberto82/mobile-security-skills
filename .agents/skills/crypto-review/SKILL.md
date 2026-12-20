@@ -125,6 +125,7 @@ Search aggressively for:
 | MASWE-0015 | Cryptographic Key Rotation Not Implemented |
 | MASWE-0016 | Cryptographic Key Access Not Restricted |
 | MASWE-0017 | Device Secure Lock Not Enforced |
+| MASWE-0003 | Cryptographic Keys Stored Outside of Platform Keystore |
 
 ## Output Format
 

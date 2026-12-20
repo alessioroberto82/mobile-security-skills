@@ -133,6 +133,7 @@ Search for injection vulnerability patterns:
 | MASWE-0048 | Malicious Code Included in the App |
 | MASWE-0049 | Unsafe Dynamic Code Loading |
 | MASWE-0050 | Unsafe Handling of Untrusted Data |
+| MASWE-0035 | WebViews Loading Untrusted Content |
 
 ## Output Format
 
