@@ -3,8 +3,11 @@
 is deprecated, or (in skills/) is not a static test, at a given MASTG commit.
 
 Usage: check-mastg-ids.py <path-to-mastg-checkout> <commit> [<path-to-maswe-checkout> <commit>]
-With the MASWE pin, also fail if a skill cites a MASTG test whose `maswe:` ID is not in the
-MASWE catalog at that pin, or is missing from that skill's "MASWE Weakness Coverage" table.
+With the MASWE pin, also fail if a MASTG test cited by a skill has a `maswe:` ID that is not in
+the MASWE catalog at that pin, or is missing from that skill's "MASWE Weakness Coverage" section
+(masvs-checklist: from the MASWE cell of the same control row, ranges expanded). A `maswe:` ID that
+the catalog maps to a different control than the checklist row is printed as a note, not a failure:
+the MASTG test and the MASWE catalog disagree there, which this repo cannot fix.
 A line is allowed to keep a deprecated/non-static ID if it says "deprecated" or
 "dynamic" on the same line (a visible note for the reader).
 """
@@ -26,13 +29,42 @@ def git(mastg: str, *args: str) -> str:
     ).stdout
 
 
+def load_catalog(maswe: str, pin: str) -> dict[str, list[str]]:
+    """MASWE ID -> MASVS controls it maps to."""
+    cat = {}
+    for p in git(maswe, "ls-tree", "-r", "--name-only", pin).splitlines():
+        m = re.fullmatch(r"weaknesses/MASVS-[A-Z]+/(MASWE-\d{4})\.md", p)
+        if m:
+            head = git(maswe, "show", f"{pin}:{p}").split("---")[1]
+            v2 = re.search(r"masvs-v2:(.*?)(?=^\s{0,2}[\w-]+:|\Z)", head, re.M | re.S)
+            cat[m.group(1)] = re.findall(r"MASVS-[A-Z]+-\d", v2.group(1)) if v2 else []
+    return cat
+
+
+def maswe_ids(text: str) -> set[str]:
+    ids = set(re.findall(r"MASWE-\d{4}", text))
+    for a, b in re.findall(r"MASWE-(\d{4}) through MASWE-(\d{4})", text):
+        ids |= {f"MASWE-{n:04d}" for n in range(int(a), int(b) + 1)}
+    return ids
+
+
+def covered(text: str, line: str) -> tuple[set[str], str | None]:
+    """MASWE IDs a skill declares for the line, and the MASVS control of a checklist row."""
+    row = re.match(r"\| (MASVS-[A-Z]+-\d) \|", line)
+    if row:
+        return maswe_ids(line.split(" | ")[5]), row.group(1)
+    section = text.split("### MASWE Weakness Coverage", 1)[-1]
+    return maswe_ids(section), None
+
+
 def main() -> int:
     if len(sys.argv) not in (3, 5):
         print(__doc__, file=sys.stderr)
         return 2
     mastg, pin = sys.argv[1:3]
     maswe, maswe_pin = sys.argv[3:5] if len(sys.argv) == 5 else (None, None)
-    catalog = set(re.findall(r"MASWE-\d{4}", git(maswe, "ls-tree", "-r", "--name-only", maswe_pin))) if maswe else None
+    catalog = load_catalog(maswe, maswe_pin) if maswe else None
+    notes: list[str] = []
     paths = {
         ID.search(p).group(0): p
         for p in git(mastg, "ls-tree", "-r", "--name-only", pin).splitlines()
@@ -55,7 +87,8 @@ def main() -> int:
     problems = []
     for f in files:
         in_skills = "skills" in f.relative_to(ROOT).parts[:1]
-        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        text = f.read_text(encoding="utf-8")
+        for n, line in enumerate(text.splitlines(), 1):
             noted = bool(re.search(r"deprecated|dynamic", line, re.I))
             for test_id in dict.fromkeys(ID.findall(line)):
                 where = f"{f.relative_to(ROOT)}:{n} {test_id}"
@@ -68,12 +101,21 @@ def main() -> int:
                 elif in_skills and "static" not in types and not noted:
                     problems.append(f"{where}: not a static test ({','.join(types) or 'no type'})")
                 if catalog and in_skills and test_id in weaknesses:
-                    table = set(re.findall(r"MASWE-\d{4}", f.read_text(encoding="utf-8")))
+                    declared, control = covered(text, line)
+                    if f.parent.name == "masvs-checklist" and control is None:
+                        continue  # only the control rows declare MASWE for a checklist
                     for w in weaknesses[test_id]:
                         if w not in catalog:
                             problems.append(f"{where}: cites {w}, not in MASWE catalog at {maswe_pin}")
-                        elif w not in table and f.parent.name != "masvs-checklist":
-                            problems.append(f"{where}: cites {w}, missing from this skill's MASWE table")
+                        elif w in declared:
+                            continue
+                        elif control and control not in catalog[w]:
+                            notes.append(f"{where}: cites {w}, the catalog maps it to {', '.join(catalog[w])}, not {control}")
+                        else:
+                            problems.append(f"{where}: cites {w}, missing from {'the ' + control + ' row' if control else 'the skill MASWE coverage section'}")
+    if notes:
+        print(f"{len(notes)} MASTG/MASWE disagreement note(s), not failures:", file=sys.stderr)
+        print("\n".join(f"  {p}" for p in sorted(set(notes))), file=sys.stderr)
     if problems:
         print(f"{len(problems)} MASTG ID problem(s) at {pin}:", file=sys.stderr)
         print("\n".join(f"  {p}" for p in problems), file=sys.stderr)

@@ -57,7 +57,7 @@ Treat the priorities below as defaults to be adjusted for the app's threat model
 | # | Control | Priority | Status | MASTG Tests | MASWE Weaknesses | Notes |
 |---|---------|----------|--------|-------------|------------------|-------|
 | MASVS-CRYPTO-1 | App employs current strong cryptography | Required | Pending | MASTG-TEST-0212 (Android), MASTG-TEST-0221 (Android), MASTG-TEST-0309 (Android), MASTG-TEST-0209 (iOS), MASTG-TEST-0210 (iOS), MASTG-TEST-0211 (iOS) | MASWE-0007 through MASWE-0012 | |
-| MASVS-CRYPTO-2 | App performs key management per best practices | Required | Pending | MASTG-TEST-0307 (Android), MASTG-TEST-0213 (iOS), MASTG-TEST-0214 (iOS), MASTG-TEST-0212 (Android) | MASWE-0013 through MASWE-0017 | |
+| MASVS-CRYPTO-2 | App performs key management per best practices | Required | Pending | MASTG-TEST-0307 (Android), MASTG-TEST-0213 (iOS), MASTG-TEST-0214 (iOS), MASTG-TEST-0212 (Android) | MASWE-0003, MASWE-0007, MASWE-0013 through MASWE-0017 | |
 
 ### MASVS-AUTH: Authentication and Authorization
 
@@ -78,7 +78,7 @@ Treat the priorities below as defaults to be adjusted for the app's threat model
 
 | # | Control | Priority | Status | MASTG Tests | MASWE Weaknesses | Notes |
 |---|---------|----------|--------|-------------|------------------|-------|
-| MASVS-PLATFORM-1 | App uses IPC mechanisms securely | Required | Pending | MASTG-TEST-0393 (Android), MASTG-TEST-0394 (Android), MASTG-TEST-0355 (Android), MASTG-TEST-0366 (Android) | MASWE-0029, MASWE-0030, MASWE-0031, MASWE-0032 | |
+| MASVS-PLATFORM-1 | App uses IPC mechanisms securely | Required | Pending | MASTG-TEST-0393 (Android), MASTG-TEST-0394 (Android), MASTG-TEST-0355 (Android), MASTG-TEST-0366 (Android) | MASWE-0018, MASWE-0029, MASWE-0030, MASWE-0031, MASWE-0032 | |
 | MASVS-PLATFORM-2 | App uses WebViews securely | Required | Pending | MASTG-TEST-0250 (Android), MASTG-TEST-0252 (Android), MASTG-TEST-0334 (Android), MASTG-TEST-0335 (iOS), MASTG-TEST-0331 (iOS), MASTG-TEST-0332 (iOS), MASTG-TEST-0333 (iOS) | MASWE-0033, MASWE-0034, MASWE-0035 | |
 | MASVS-PLATFORM-3 | App uses the user interface securely | Tier 3 | Pending | MASTG-TEST-0340 (Android), MASTG-TEST-0289 (Android, dynamic) | MASWE-0036 through MASWE-0040 | |
 
