@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mobile Security Router"
+  short_description: "Single entry point for mobile security reviews, run explicitly. Picks the..."
+policy:
+  allow_implicit_invocation: false

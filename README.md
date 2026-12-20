@@ -1,6 +1,6 @@
 # Mobile Security Skills — MASVS/MASTG
 
-Twelve mobile security skills for auditing Android and iOS source code against OWASP MASVS v2, plus a small set of Semgrep rules for the same checks in CI. The skills are distributed for Claude Code and Codex.
+Thirteen mobile security skills for auditing Android and iOS source code against OWASP MASVS v2, plus a small set of Semgrep rules for the same checks in CI. The skills are distributed for Claude Code and Codex.
 
 Everything here is **static analysis** — pattern matching and LLM reasoning over source. It finds indicators, not proof. No dynamic testing, no runtime instrumentation, no compliance determination. Findings need verification.
 
@@ -29,12 +29,12 @@ python3 scripts/sync-codex-skills.py
 
 In Codex CLI or the IDE extension, use `/skills` to inspect available skills,
 or invoke one explicitly, for example `$secure-storage-audit`. `mobile-threat-model`,
-`masvs-checklist`, and `mobile-pentest-plan` are configured for explicit invocation
-only.
+`masvs-checklist`, `mobile-pentest-plan` and `mobile-security-router` are configured
+for explicit invocation only.
 
 ## Skills
 
-One skill per MASVS v2 category, plus four cross-cutting ones.
+One skill per MASVS v2 category, plus five cross-cutting ones.
 
 | Skill | MASVS category |
 |---|---|
@@ -50,6 +50,7 @@ One skill per MASVS v2 category, plus four cross-cutting ones.
 | `mobile-threat-model` | all — STRIDE threat model |
 | `mobile-pentest-plan` | all — MASTG-based test plan |
 | `secure-mobile-dev-guide` | all — implementation guidance |
+| `mobile-security-router` | all — picks the skills for a request (this plugin, plus OWASP `mobile-code-review` when installed) and returns one merged report in OWASP finding format; explicit invocation only |
 
 The nine audit skills map their findings to MASTG test IDs and MASWE weakness IDs (MASTG pinned to commit 57813a2, 6 December 2026; MASWE pinned to v2.0, August 2026). `mobile-pentest-plan` and `mobile-threat-model` do not.
 
@@ -115,3 +116,5 @@ semgrep --config p/mobsfscan --config semgrep-rules/ path/to/app
 ## License
 
 MIT.
+
+`mobile-security-router` adapts the finding format from [OWASP secure-agent-playbook](https://github.com/OWASP/secure-agent-playbook) (`templates/finding.md`, commit 65d4efd), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
